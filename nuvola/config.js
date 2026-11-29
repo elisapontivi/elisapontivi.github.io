@@ -22,6 +22,25 @@ window.NUVOLA = Object.freeze({
       opzioni: ['Concorrenza perfetta', 'Concorrenza monopolistica', 'Oligopolio', 'Monopolio'],
       corretta: 1
     },
+    'esercizio': {
+      tipo: 'tabella',
+      domanda: 'Esercizio a coppie: classificate il mercato',
+      consiglio: 'Per ogni mercato: calcolate il CR4, dite se ci sono barriere all’entrata e scegliete la forma. Una sola risposta per coppia.',
+      forme: {
+        cp: 'Concorrenza perfetta (o quasi)',
+        cmp: 'Concorrenza monopolistica poco concentrata',
+        cmc: 'Concorrenza monopolistica concentrata',
+        ol: 'Oligopolio',
+        mo: 'Monopolio'
+      },
+      mercati: [
+        { id: 'a', nome: 'Fragole al mercato agricolo', quote: '2% · 2% · 1% · 1%', cr4: 6, barriere: 'no', forma: 'cp' },
+        { id: 'b', nome: 'Kombucha artigianale in Lombardia', quote: '6% · 5% · 4% · 3%', cr4: 18, barriere: 'si', forma: 'cmp' },
+        { id: 'c', nome: 'Acqua minerale in bottiglia', quote: '25% · 20% · 15% · 10%', cr4: 70, barriere: 'si', forma: 'cmc' },
+        { id: 'd', nome: 'Sementi di mais OGM', quote: '40% · 30% · 10% · 5%', cr4: 85, barriere: 'si', forma: 'ol' },
+        { id: 'e', nome: 'Farmaco brevettato per una malattia rara', quote: '100%', cr4: 100, barriere: 'si', forma: 'mo' }
+      ]
+    },
     'fine': {
       tipo: 'nuvola',
       domanda: 'Una parola che vi portate a casa dalla lezione di oggi',

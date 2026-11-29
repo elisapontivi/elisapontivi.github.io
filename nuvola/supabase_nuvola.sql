@@ -34,10 +34,10 @@ begin
   end if;
   -- freni contro invii anomali
   if (select count(*) from nuvola_parole
-      where attivita = p_attivita and at > now() - interval '1 minute') >= 300 then
+      where attivita = p_attivita and at > now() - interval '1 minute') >= 1500 then
     raise exception 'Troppe risposte in questo momento: riprova tra poco' using errcode = '22023';
   end if;
-  if (select count(*) from nuvola_parole where attivita = p_attivita) >= 5000 then
+  if (select count(*) from nuvola_parole where attivita = p_attivita) >= 20000 then
     raise exception 'Questa attività è piena' using errcode = '22023';
   end if;
   insert into nuvola_parole (attivita, parola) values (p_attivita, w);
@@ -53,7 +53,7 @@ language sql stable security definer set search_path = public as $$
     and (p_dal is null or at >= p_dal)
   group by parola
   order by n desc, parola
-  limit 150;
+  limit 1000;
 $$;
 
 revoke all on function public.nuvola_invia(text, text) from public;
