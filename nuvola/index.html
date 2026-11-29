@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rispondi</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#F7F8F5;color:#12302C;min-height:100vh;display:flex;align-items:flex-start;justify-content:center}
+  main{width:100%;max-width:520px;padding:28px 20px 40px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;color:#B9501C;margin:0 0 10px}
+  h1{font-size:23px;line-height:1.3;margin:0 0 12px}
+  p.hint{font-size:16px;color:#43524E;margin:0 0 22px;line-height:1.45}
+  form{display:flex;flex-direction:column;gap:12px}
+  input{font:inherit;font-size:20px;padding:16px;border:2px solid #9FB2AD;border-radius:14px;background:#fff;color:#12302C;width:100%}
+  input:focus{outline:none;border-color:#1F7A6E}
+  button{font:inherit;font-size:19px;font-weight:700;padding:16px;border:0;border-radius:14px;background:#1F7A6E;color:#fff}
+  button:disabled{opacity:.55}
+  #msg{min-height:26px;font-size:16px;margin-top:14px}
+  .ok{color:#1F7A6E}.err{color:#A3341A}
+  #sent{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  #sent span{background:#E6EFEA;border-radius:999px;padding:6px 14px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">ECONOMIA PER LA BIOLOGIA</p>
+  <h1 id="domanda">…</h1>
+  <p class="hint" id="consiglio"></p>
+  <form id="f" autocomplete="off">
+    <input id="parola" maxlength="40" placeholder="La tua risposta" aria-label="La tua risposta" required>
+    <button id="invia" type="submit">Invia</button>
+  </form>
+  <div id="msg" role="status"></div>
+  <div id="sent" aria-label="Le tue risposte"></div>
+</main>
+<script src="config.js"></script>
+<script>
+  const a = nuvolaAttivita(), info = NUVOLA.attivita[a] || {domanda:'Scrivi la tua risposta', consiglio:''};
+  document.getElementById('domanda').textContent = info.domanda;
+  document.getElementById('consiglio').textContent = info.consiglio;
+  const f = document.getElementById('f'), inp = document.getElementById('parola'), btn = document.getElementById('invia'), msg = document.getElementById('msg'), sent = document.getElementById('sent');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const w = inp.value.trim().replace(/\s+/g,' ');
+    if (!w) return;
+    btn.disabled = true; msg.className=''; msg.textContent = 'Invio…';
+    try {
+      await nuvolaCall('nuvola_invia', {p_attivita: a, p_parola: w});
+      msg.className = 'ok'; msg.textContent = 'Inviata! Puoi mandarne un’altra.';
+      const s = document.createElement('span'); s.textContent = w; sent.appendChild(s);
+      inp.value = '';
+    } catch (err) { msg.className = 'err'; msg.textContent = err.message; }
+    setTimeout(() => { btn.disabled = false; inp.focus(); }, 1200);
+  });
+</script>
+</body>
+</html>

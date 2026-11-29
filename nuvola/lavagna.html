@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuvola di parole · lavagna</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#F7F8F5;color:#12302C;display:flex;flex-direction:column}
+  header{display:flex;gap:32px;align-items:center;padding:28px 40px 12px}
+  header .q{flex:1}
+  .eyebrow{font-size:16px;font-weight:700;letter-spacing:2px;color:#B9501C;margin:0 0 8px}
+  h1{font-size:34px;line-height:1.2;margin:0}
+  .qr{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .qr img{width:190px;height:190px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(18,48,44,.12)}
+  .qr small{font-size:15px;color:#43524E}
+  #cloud{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 28px;padding:20px 60px;overflow:hidden}
+  #cloud span{font-weight:700;line-height:1.1;cursor:pointer;transition:font-size .4s}
+  #cloud span:hover{text-decoration:line-through;opacity:.6}
+  #empty{font-size:28px;color:#8A9893}
+  footer{display:flex;gap:12px;align-items:center;padding:10px 40px 20px;font-size:16px;color:#43524E}
+  footer .sp{flex:1}
+  footer button{font:inherit;font-size:15px;padding:8px 14px;border:1px solid #9FB2AD;border-radius:10px;background:#fff;color:#12302C;cursor:pointer}
+  #err{color:#A3341A}
+</style>
+</head>
+<body>
+<header>
+  <div class="q">
+    <p class="eyebrow">TOCCA A VOI · INQUADRATE IL QR CODE</p>
+    <h1 id="domanda">…</h1>
+  </div>
+  <div class="qr"><img id="qr" alt="QR code per rispondere"><small id="link"></small></div>
+</header>
+<div id="cloud"><span id="empty">In attesa delle prime risposte…</span></div>
+<footer>
+  <span id="count">0 risposte</span><span id="err"></span><span class="sp"></span>
+  <span>Clic su una parola per nasconderla</span>
+  <button id="mostra">Mostra nascoste</button>
+  <button id="ricomincia">Ricomincia</button>
+  <button id="schermo">Schermo intero</button>
+</footer>
+<script src="config.js"></script>
+<script>
+  const a = nuvolaAttivita(), info = NUVOLA.attivita[a] || {domanda:'Nuvola di parole'};
+  document.getElementById('domanda').textContent = info.domanda;
+  const studentUrl = location.origin + location.pathname.replace(/lavagna\.html$/,'') + '?a=' + a;
+  document.getElementById('qr').src = 'qr-' + a + '.png';
+  document.getElementById('link').textContent = studentUrl.replace(/^https?:\/\//,'');
+  const store = (k,v) => { try { v===undefined ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  const load = (k,d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+  let dal = load('nuvola-dal-'+a, null), nascoste = new Set(load('nuvola-nascoste-'+a, [])), last = [];
+  const colors = ['#12302C','#1F7A6E','#B9501C','#3F7FA6','#5E8C3A','#00706D'];
+  function render(){
+    const cloud = document.getElementById('cloud'); cloud.textContent = '';
+    const rows = last.filter(r => !nascoste.has(r.parola));
+    const total = last.reduce((s,r)=>s+Number(r.n),0);
+    document.getElementById('count').textContent = total + (total===1?' risposta':' risposte');
+    if (!rows.length){ const e=document.createElement('span'); e.id='empty'; e.textContent='In attesa delle prime risposte…'; cloud.appendChild(e); return; }
+    const max = Math.max(...rows.map(r=>Number(r.n))), min = Math.min(...rows.map(r=>Number(r.n)));
+    const big = rows.length > 60 ? 64 : 88, small = rows.length > 60 ? 18 : 24;
+    // ordine alternato: le parole più frequenti al centro
+    const ordered = []; rows.forEach((r,i)=> i%2 ? ordered.push(r) : ordered.unshift(r));
+    ordered.forEach(r => {
+      const s = document.createElement('span'), t = max===min ? 1 : (Number(r.n)-min)/(max-min);
+      s.textContent = r.parola + (Number(r.n)>1 ? ' ·' + r.n : '');
+      s.style.fontSize = Math.round(small + t*(big-small)) + 'px';
+      s.style.color = colors[[...r.parola].reduce((h,c)=>h+c.charCodeAt(0),0) % colors.length];
+      s.title = 'Clic per nascondere';
+      s.onclick = () => { nascoste.add(r.parola); store('nuvola-nascoste-'+a,[...nascoste]); render(); };
+      cloud.appendChild(s);
+    });
+  }
+  async function tick(){
+    try { last = await nuvolaCall('nuvola_leggi', {p_attivita:a, p_dal:dal}) || []; document.getElementById('err').textContent=''; render(); }
+    catch(e){ document.getElementById('err').textContent = ' · ' + e.message; }
+  }
+  document.getElementById('mostra').onclick = () => { nascoste = new Set(); store('nuvola-nascoste-'+a); render(); };
+  document.getElementById('ricomincia').onclick = () => { if (!confirm('Ripartire da zero? Le risposte già inviate non verranno più mostrate.')) return; dal = new Date().toISOString(); store('nuvola-dal-'+a, dal); nascoste = new Set(); store('nuvola-nascoste-'+a); last=[]; render(); tick(); };
+  document.getElementById('schermo').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); };
+  tick(); setInterval(tick, 2500);
+</script>
+</body>
+</html>
