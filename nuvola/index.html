@@ -6,6 +6,7 @@
 <title>Rispondi</title>
 <style>
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#F7F8F5;color:#12302C;min-height:100vh;display:flex;align-items:flex-start;justify-content:center}
   main{width:100%;max-width:520px;padding:28px 20px 40px}
   .eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;color:#B9501C;margin:0 0 10px}
@@ -20,6 +21,10 @@
   .ok{color:#1F7A6E}.err{color:#A3341A}
   #sent{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
   #sent span{background:#E6EFEA;border-radius:999px;padding:6px 14px;font-size:15px}
+  #scelte{display:flex;flex-direction:column;gap:12px}
+  #scelte button{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;color:#12302C;border:2px solid #9FB2AD;font-weight:600}
+  #scelte button b{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:#1F7A6E;color:#fff;display:flex;align-items:center;justify-content:center}
+  #scelte button.mia{border-color:#1F7A6E;background:#E6EFEA}
 </style>
 </head>
 <body>
@@ -27,6 +32,7 @@
   <p class="eyebrow">ECONOMIA PER LA BIOLOGIA</p>
   <h1 id="domanda">…</h1>
   <p class="hint" id="consiglio"></p>
+  <div id="scelte" hidden></div>
   <form id="f" autocomplete="off">
     <input id="parola" maxlength="40" placeholder="La tua risposta" aria-label="La tua risposta" required>
     <button id="invia" type="submit">Invia</button>
@@ -36,23 +42,48 @@
 </main>
 <script src="config.js"></script>
 <script>
-  const a = nuvolaAttivita(), info = NUVOLA.attivita[a] || {domanda:'Scrivi la tua risposta', consiglio:''};
+  const a = nuvolaAttivita(), info = NUVOLA.attivita[a] || {tipo:'nuvola', domanda:'Scrivi la tua risposta', consiglio:''};
   document.getElementById('domanda').textContent = info.domanda;
-  document.getElementById('consiglio').textContent = info.consiglio;
+  document.getElementById('consiglio').textContent = info.consiglio || '';
   const f = document.getElementById('f'), inp = document.getElementById('parola'), btn = document.getElementById('invia'), msg = document.getElementById('msg'), sent = document.getElementById('sent');
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const w = inp.value.trim().replace(/\s+/g,' ');
-    if (!w) return;
-    btn.disabled = true; msg.className=''; msg.textContent = 'Invio…';
-    try {
-      await nuvolaCall('nuvola_invia', {p_attivita: a, p_parola: w});
-      msg.className = 'ok'; msg.textContent = 'Inviata! Puoi mandarne un’altra.';
-      const s = document.createElement('span'); s.textContent = w; sent.appendChild(s);
-      inp.value = '';
-    } catch (err) { msg.className = 'err'; msg.textContent = err.message; }
-    setTimeout(() => { btn.disabled = false; inp.focus(); }, 1200);
-  });
+  const LET = 'ABCDEFGH';
+  const getVoto = () => { try { return localStorage.getItem('voto-' + a); } catch(e) { return null; } };
+  if (info.tipo === 'scelta') {
+    f.hidden = true;
+    document.getElementById('consiglio').textContent = 'Tocca una risposta. Puoi votare una sola volta.';
+    const box = document.getElementById('scelte'); box.hidden = false;
+    const buttons = info.opzioni.map((o, i) => {
+      const b = document.createElement('button'); b.type = 'button';
+      const l = document.createElement('b'); l.textContent = LET[i]; const t = document.createElement('span'); t.textContent = o;
+      b.append(l, t); box.appendChild(b);
+      b.onclick = async () => {
+        if (getVoto()) return;
+        buttons.forEach(x => x.disabled = true); msg.className = ''; msg.textContent = 'Invio…';
+        try {
+          await nuvolaCall('nuvola_invia', {p_attivita: a, p_parola: LET[i]});
+          try { localStorage.setItem('voto-' + a, LET[i]); } catch(e) {}
+          b.classList.add('mia'); msg.className = 'ok'; msg.textContent = 'Voto inviato! Guardate la lavagna.';
+        } catch (err) { msg.className = 'err'; msg.textContent = err.message; buttons.forEach(x => x.disabled = false); }
+      };
+      return b;
+    });
+    const v = getVoto();
+    if (v) { buttons.forEach(x => x.disabled = true); const k = LET.indexOf(v); if (buttons[k]) buttons[k].classList.add('mia'); msg.className = 'ok'; msg.textContent = 'Hai già votato. Guardate la lavagna.'; }
+  } else {
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const w = inp.value.trim().replace(/\s+/g,' ');
+      if (!w) return;
+      btn.disabled = true; msg.className=''; msg.textContent = 'Invio…';
+      try {
+        await nuvolaCall('nuvola_invia', {p_attivita: a, p_parola: w});
+        msg.className = 'ok'; msg.textContent = 'Inviata! Puoi mandarne un’altra.';
+        const s = document.createElement('span'); s.textContent = w; sent.appendChild(s);
+        inp.value = '';
+      } catch (err) { msg.className = 'err'; msg.textContent = err.message; }
+      setTimeout(() => { btn.disabled = false; inp.focus(); }, 1200);
+    });
+  }
 </script>
 </body>
 </html>

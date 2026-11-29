@@ -6,6 +6,7 @@
 <title>Nuvola di parole · lavagna</title>
 <style>
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{height:100%}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#F7F8F5;color:#12302C;display:flex;flex-direction:column}
   header{display:flex;gap:32px;align-items:center;padding:28px 40px 12px}
@@ -24,6 +25,15 @@
   footer .sp{flex:1}
   footer button{font:inherit;font-size:15px;padding:8px 14px;border:1px solid #9FB2AD;border-radius:10px;background:#fff;color:#12302C;cursor:pointer}
   #err{color:#A3341A}
+  #bars{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:20px 80px}
+  .bar{display:grid;grid-template-columns:minmax(260px,32%) 1fr 150px;gap:24px;align-items:center}
+  .bar .lab{font-size:32px;font-weight:700;display:flex;gap:16px;align-items:center}
+  .bar .lab b{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:#1F7A6E;color:#fff;display:flex;align-items:center;justify-content:center}
+  .bar .track{height:56px;background:#E6EFEA;border-radius:12px;overflow:hidden}
+  .bar .fill{height:100%;background:#1F7A6E;border-radius:12px;transition:width .6s}
+  .bar .val{font-size:30px;font-weight:700}
+  .bar.giusta .lab b,.bar.giusta .fill{background:#B9501C}
+  .bar.giusta .lab::after{content:'✓ risposta corretta';font-size:20px;color:#B9501C;margin-left:8px}
 </style>
 </head>
 <body>
@@ -35,10 +45,12 @@
   <div class="qr"><img id="qr" alt="QR code per rispondere"><small id="link"></small></div>
 </header>
 <div id="cloud"><span id="empty">In attesa delle prime risposte…</span></div>
+<div id="bars" hidden></div>
 <footer>
   <span id="count">0 risposte</span><span id="err"></span><span class="sp"></span>
-  <span>Passa sopra una parola per vedere quante volte è stata scritta · clic per nasconderla</span>
+  <span id="hint">Passa sopra una parola per vedere quante volte è stata scritta · clic per nasconderla</span>
   <button id="mostra">Mostra nascoste</button>
+  <button id="giusta" hidden>Mostra risposta corretta</button>
   <button id="ricomincia">Ricomincia</button>
   <button id="schermo">Schermo intero</button>
 </footer>
@@ -53,7 +65,28 @@
   const load = (k,d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
   let dal = load('nuvola-dal-'+a, null), nascoste = new Set(load('nuvola-nascoste-'+a, [])), last = [];
   const colors = ['#12302C','#1F7A6E','#B9501C','#3F7FA6','#5E8C3A','#00706D'];
+  const LET = 'ABCDEFGH', scelta = info.tipo === 'scelta'; let mostraGiusta = false;
+  if (scelta) {
+    document.getElementById('cloud').hidden = true; document.getElementById('bars').hidden = false;
+    document.getElementById('hint').hidden = true; document.getElementById('mostra').hidden = true;
+    if (Number.isInteger(info.corretta)) document.getElementById('giusta').hidden = false;
+  }
+  document.getElementById('giusta').onclick = () => { mostraGiusta = !mostraGiusta; document.getElementById('giusta').textContent = mostraGiusta ? 'Nascondi risposta corretta' : 'Mostra risposta corretta'; render(); };
+  function renderBars(){
+    const box = document.getElementById('bars'); box.textContent = '';
+    const counts = info.opzioni.map((o,i) => { const r = last.find(x => String(x.parola).toUpperCase() === LET[i]); return r ? Number(r.n) : 0; });
+    const total = counts.reduce((s,x)=>s+x,0);
+    document.getElementById('count').textContent = total + (total===1?' voto':' voti');
+    info.opzioni.forEach((o,i) => {
+      const row = document.createElement('div'); row.className = 'bar' + (mostraGiusta && i === info.corretta ? ' giusta' : '');
+      const lab = document.createElement('div'); lab.className = 'lab'; const b = document.createElement('b'); b.textContent = LET[i]; const t = document.createElement('span'); t.textContent = o; lab.append(b, t);
+      const tr = document.createElement('div'); tr.className = 'track'; const fi = document.createElement('div'); fi.className = 'fill'; fi.style.width = (total ? counts[i]/total*100 : 0) + '%'; tr.appendChild(fi);
+      const v = document.createElement('div'); v.className = 'val'; v.textContent = total ? Math.round(counts[i]/total*100) + '% (' + counts[i] + ')' : '0';
+      row.append(lab, tr, v); box.appendChild(row);
+    });
+  }
   function render(){
+    if (scelta) return renderBars();
     const cloud = document.getElementById('cloud'); cloud.textContent = '';
     const rows = last.filter(r => !nascoste.has(r.parola));
     const total = last.reduce((s,r)=>s+Number(r.n),0);
@@ -78,7 +111,7 @@
     catch(e){ document.getElementById('err').textContent = ' · ' + e.message; }
   }
   document.getElementById('mostra').onclick = () => { nascoste = new Set(); store('nuvola-nascoste-'+a); render(); };
-  document.getElementById('ricomincia').onclick = () => { if (!confirm('Ripartire da zero? Le risposte già inviate non verranno più mostrate.')) return; dal = new Date().toISOString(); store('nuvola-dal-'+a, dal); nascoste = new Set(); store('nuvola-nascoste-'+a); last=[]; render(); tick(); };
+  document.getElementById('ricomincia').onclick = () => { if (!confirm('Ripartire da zero? Le risposte già inviate non verranno più mostrate.')) return; mostraGiusta = false; document.getElementById('giusta').textContent = 'Mostra risposta corretta'; dal = new Date().toISOString(); store('nuvola-dal-'+a, dal); nascoste = new Set(); store('nuvola-nascoste-'+a); last=[]; render(); tick(); };
   document.getElementById('schermo').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); };
   tick(); setInterval(tick, 2500);
 </script>
