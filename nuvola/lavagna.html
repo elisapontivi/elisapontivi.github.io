@@ -33,6 +33,15 @@
   .bar .fill{height:100%;background:#1F7A6E;border-radius:12px;transition:width .6s}
   .bar .val{font-size:30px;font-weight:700}
   .bar.giusta .lab b,.bar.giusta .fill{background:#B9501C}
+  #tabella{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 40px}
+  #tabella table{width:100%;border-collapse:collapse;font-size:22px}
+  #tabella th{text-align:left;font-size:17px;letter-spacing:1px;color:#B9501C;padding:8px 12px;border-bottom:3px solid #12302C}
+  #tabella td{padding:12px;border-bottom:1px solid #D5DDD9;vertical-align:top}
+  #tabella td.m{font-weight:700;width:24%}
+  #tabella td.m small{display:block;font-weight:400;font-size:16px;color:#43524E;margin-top:4px}
+  .chip{display:inline-block;margin:2px 6px 4px 0;padding:4px 10px;border-radius:8px;background:#E6EFEA;font-size:19px}
+  .chip.ok{background:#B9501C;color:#fff}
+  .sol{display:block;font-size:16px;color:#B9501C;font-weight:700;margin-top:4px}
   .bar.giusta .lab::after{content:'✓ risposta corretta';font-size:20px;color:#B9501C;margin-left:8px}
 </style>
 </head>
@@ -46,6 +55,7 @@
 </header>
 <div id="cloud"><span id="empty">In attesa delle prime risposte…</span></div>
 <div id="bars" hidden></div>
+<div id="tabella" hidden></div>
 <footer>
   <span id="count">0 risposte</span><span id="err"></span><span class="sp"></span>
   <span id="hint">Passa sopra una parola per vedere quante volte è stata scritta · clic per nasconderla</span>
@@ -54,7 +64,7 @@
   <button id="ricomincia">Ricomincia</button>
   <button id="schermo">Schermo intero</button>
 </footer>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script>
   const a = nuvolaAttivita(), info = NUVOLA.attivita[a] || {domanda:'Nuvola di parole'};
   document.getElementById('domanda').textContent = info.domanda;
@@ -65,13 +75,18 @@
   const load = (k,d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
   let dal = load('nuvola-dal-'+a, null), nascoste = new Set(load('nuvola-nascoste-'+a, [])), last = [];
   const colors = ['#12302C','#1F7A6E','#B9501C','#3F7FA6','#5E8C3A','#00706D'];
-  const LET = 'ABCDEFGH', scelta = info.tipo === 'scelta'; let mostraGiusta = false;
+  const LET = 'ABCDEFGH', scelta = info.tipo === 'scelta', tabella = info.tipo === 'tabella'; let mostraGiusta = false;
   if (scelta) {
     document.getElementById('cloud').hidden = true; document.getElementById('bars').hidden = false;
     document.getElementById('hint').hidden = true; document.getElementById('mostra').hidden = true;
     if (Number.isInteger(info.corretta)) document.getElementById('giusta').hidden = false;
   }
-  document.getElementById('giusta').onclick = () => { mostraGiusta = !mostraGiusta; document.getElementById('giusta').textContent = mostraGiusta ? 'Nascondi risposta corretta' : 'Mostra risposta corretta'; render(); };
+  if (tabella) {
+    document.getElementById('cloud').hidden = true; document.getElementById('tabella').hidden = false;
+    document.getElementById('hint').hidden = true; document.getElementById('mostra').hidden = true;
+    document.getElementById('giusta').hidden = false; document.getElementById('giusta').textContent = 'Mostra soluzioni';
+  }
+  document.getElementById('giusta').onclick = () => { mostraGiusta = !mostraGiusta; document.getElementById('giusta').textContent = (mostraGiusta ? 'Nascondi ' : 'Mostra ') + (tabella ? 'soluzioni' : 'risposta corretta'); render(); };
   function renderBars(){
     const box = document.getElementById('bars'); box.textContent = '';
     const counts = info.opzioni.map((o,i) => { const r = last.find(x => String(x.parola).toUpperCase() === LET[i]); return r ? Number(r.n) : 0; });
@@ -85,7 +100,41 @@
       row.append(lab, tr, v); box.appendChild(row);
     });
   }
+  function renderTab(){
+    const box = document.getElementById('tabella'); box.textContent = '';
+    const agg = {};
+    info.mercati.forEach(m => agg[m.id] = {cr4:{}, bar:{}, forma:{}});
+    last.forEach(r => { const p = String(r.parola).split('-'); if (p.length !== 3 || !agg[p[0]] || !agg[p[0]][p[1]]) return; agg[p[0]][p[1]][p[2]] = (agg[p[0]][p[1]][p[2]]||0) + Number(r.n); });
+    const tot = o => Object.values(o).reduce((s,x)=>s+x,0);
+    const coppie = Math.max(0, ...info.mercati.map(m => Math.max(tot(agg[m.id].forma), tot(agg[m.id].cr4), tot(agg[m.id].bar))));
+    document.getElementById('count').textContent = coppie + (coppie===1 ? ' coppia ha risposto' : ' coppie hanno risposto');
+    const t = document.createElement('table'), hr = document.createElement('tr');
+    ['MERCATO','CR4','BARRIERE?','FORMA DI MERCATO'].forEach(x => { const th = document.createElement('th'); th.textContent = x; hr.appendChild(th); });
+    t.appendChild(hr);
+    const chips = (td, obj, label, ok) => {
+      const n = tot(obj); const arr = Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      if (!n) { td.textContent = '–'; return; }
+      arr.forEach(([k,v]) => { const s = document.createElement('span'); s.className = 'chip' + (mostraGiusta && String(k) === String(ok) ? ' ok' : ''); s.textContent = label(k) + ' · ' + Math.round(v/n*100) + '%'; td.appendChild(s); });
+    };
+    const abbr = {cp:'Conc. perfetta', cmp:'Conc. monop. poco concentrata', cmc:'Conc. monop. concentrata', ol:'Oligopolio', mo:'Monopolio'};
+    info.mercati.forEach(m => {
+      const tr = document.createElement('tr');
+      const tdm = document.createElement('td'); tdm.className='m'; tdm.textContent = m.id.toUpperCase() + '. ' + m.nome; const sm = document.createElement('small'); sm.textContent = m.quote; tdm.appendChild(sm);
+      const t1 = document.createElement('td'), t2 = document.createElement('td'), t3 = document.createElement('td');
+      chips(t1, agg[m.id].cr4, k => k + '%', m.cr4);
+      chips(t2, agg[m.id].bar, k => k === 'si' ? 'Sì' : 'No', m.barriere);
+      chips(t3, agg[m.id].forma, k => abbr[k] || k, m.forma);
+      if (mostraGiusta) {
+        const s1 = document.createElement('span'); s1.className='sol'; s1.textContent = 'Soluzione: ' + m.cr4 + '%'; t1.appendChild(s1);
+        const s2 = document.createElement('span'); s2.className='sol'; s2.textContent = 'Soluzione: ' + (m.barriere === 'si' ? 'Sì' : 'No'); t2.appendChild(s2);
+        const s3 = document.createElement('span'); s3.className='sol'; s3.textContent = 'Soluzione: ' + abbr[m.forma]; t3.appendChild(s3);
+      }
+      tr.append(tdm, t1, t2, t3); t.appendChild(tr);
+    });
+    box.appendChild(t);
+  }
   function render(){
+    if (tabella) return renderTab();
     if (scelta) return renderBars();
     const cloud = document.getElementById('cloud'); cloud.textContent = '';
     const rows = last.filter(r => !nascoste.has(r.parola));
@@ -111,7 +160,7 @@
     catch(e){ document.getElementById('err').textContent = ' · ' + e.message; }
   }
   document.getElementById('mostra').onclick = () => { nascoste = new Set(); store('nuvola-nascoste-'+a); render(); };
-  document.getElementById('ricomincia').onclick = () => { if (!confirm('Ripartire da zero? Le risposte già inviate non verranno più mostrate.')) return; mostraGiusta = false; document.getElementById('giusta').textContent = 'Mostra risposta corretta'; dal = new Date().toISOString(); store('nuvola-dal-'+a, dal); nascoste = new Set(); store('nuvola-nascoste-'+a); last=[]; render(); tick(); };
+  document.getElementById('ricomincia').onclick = () => { if (!confirm('Ripartire da zero? Le risposte già inviate non verranno più mostrate.')) return; mostraGiusta = false; document.getElementById('giusta').textContent = tabella ? 'Mostra soluzioni' : 'Mostra risposta corretta'; dal = new Date().toISOString(); store('nuvola-dal-'+a, dal); nascoste = new Set(); store('nuvola-nascoste-'+a); last=[]; render(); tick(); };
   document.getElementById('schermo').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); };
   tick(); setInterval(tick, 2500);
 </script>
