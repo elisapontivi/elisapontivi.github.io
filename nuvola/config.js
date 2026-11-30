@@ -16,6 +16,11 @@ window.NUVOLA = Object.freeze({
       domanda: 'Volete produrre un nuovo vaccino antinfluenzale in Italia. Che cosa vi impedisce di entrare nel mercato?',
       consiglio: 'Scrivi una barriera all’entrata in una o due parole. Puoi mandarne più di una.'
     },
+    'settore': {
+      tipo: 'nuvola',
+      domanda: 'Indovina il settore: di che settore stiamo parlando?',
+      consiglio: 'Scrivi il prodotto o il settore in una o due parole. Puoi cambiare idea a ogni indizio e mandare un’altra risposta.'
+    },
     'parmigiano': {
       tipo: 'scelta',
       domanda: 'Tra i circa 300 caseifici del Parmigiano Reggiano, dentro la zona d’origine, che forma di mercato c’è?',
