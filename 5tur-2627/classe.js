@@ -65,8 +65,9 @@
       if (!codes.length) throw Error('Scrivi giorno e mese così: 16/09');
       const r = await pub('tur_login', { p_numero: n, p_codici: codes });
       if (!r || !r.ok) throw Error(r && r.motivo === 'troppi' ? 'Troppi tentativi sbagliati. Riprova tra 10 minuti.' : 'Numero di registro o compleanno non corretti.');
-      session = { role: 'student', student: r.student, token: r.token }; save();
-      return { role: 'student', student: r.student };
+      // i codici del compleanno restano solo in questa scheda: servono ad aprire le verifiche cifrate
+      session = { role: 'student', student: r.student, token: r.token, codici: codes }; save();
+      return { role: 'student', student: r.student, codici: codes };
     },
     async loginTeacher(email, password) {
       const d = await call('/auth/v1/token?grant_type=password', { email, password });
@@ -84,7 +85,7 @@
       try {
         if (session.role === 'student') {
           const n = await pub('tur_me', { p_token: session.token });
-          if (n) return { role: 'student', student: n };
+          if (n) return { role: 'student', student: n, codici: session.codici || [] };
         } else if (session.role === 'teacher') {
           await auth('tur_video_report');
           return { role: 'teacher' };
