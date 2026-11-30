@@ -67,6 +67,8 @@ section.t-prod{background:#ECE7F4;}
 .t-bar .wm{color:#F5D7C3;}
 .t-prezzo .wm{color:#C9DAEC;}
 .t-prod .wm{color:#D8CCE9;}
+.hl.fragment{opacity:1;background:#E6EFEA;border:4px solid #E6EFEA;}
+.hl.fragment.visible{background:#FBE9DD;border-color:#B9501C;transition:background-color 400ms,border-color 400ms;}
 
 html,body{margin:0;height:100%;background:#0B1D1A;overflow:hidden}
 *{box-sizing:border-box;margin:0}
@@ -211,14 +213,14 @@ video.clip{cursor:pointer}
 </div>
 
 </section>
-<section id="settori-def" data-n="8" data-note="Due clic. All’inizio si vede il settore in senso ampio, le plastiche, che contiene tanti settori più piccoli. Primo clic: si illumina il settore in senso stretto, le bioplastiche, cioè le imprese che producono lo stesso bene. Secondo clic: la curva di offerta del settore è la somma delle produzioni delle singole imprese. Ricordare che settori diversi sono fatti di imprese diverse per numero e dimensione. Chiedere alla classe un altro esempio: vaccini a mRNA dentro il farmaceutico, sementi biologiche dentro le sementi.">
+<section id="settori-def" data-n="8" data-note="Due clic. All’inizio si vede il settore in senso ampio, le plastiche, che contiene tanti settori più piccoli. Le bioplastiche si vedono già dall’inizio, come una parte delle plastiche. Primo clic: il riquadro delle bioplastiche si colora di arancio, ed è il settore in senso stretto, cioè le imprese che producono lo stesso bene. Secondo clic: la curva di offerta del settore è la somma delle produzioni delle singole imprese. Ricordare che settori diversi sono fatti di imprese diverse per numero e dimensione. Chiedere alla classe un altro esempio: vaccini a mRNA dentro il farmaceutico, sementi biologiche dentro le sementi.">
 <p class="eyebrow">SETTORI DI MERCATO</p>
 <h2>Un settore si può guardare da vicino o da lontano</h2>
 <div class="row" style="align-items:stretch;gap:56px;margin-top:48px;">
 <div style="flex:1;border:4px solid #1F7A6E;border-radius:28px;padding:36px 40px;display:flex;flex-direction:column;gap:24px;background:#FDFDFB;">
 <div style="display:flex;justify-content:space-between;align-items:baseline;"><h3 style="color:#1F7A6E;">Plastiche</h3><p style="font-size:24px;font-weight:600;color:#1F7A6E;">SENSO AMPIO</p></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;">
-<div class="fragment" data-fragment-index="1" style="border:4px solid #B9501C;background:#FBE9DD;border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;"><h3 style="color:#B9501C;">Bioplastiche</h3><p style="font-size:24px;font-weight:600;color:#B9501C;">SENSO STRETTO</p></div>
+<div class="fragment hl" data-fragment-index="1" style="border-radius:20px;padding:24px 28px;display:flex;align-items:flex-end;"><p class="small">Bioplastiche</p></div>
 <div style="background:#E6EFEA;border-radius:20px;padding:24px 28px;display:flex;align-items:flex-end;"><p class="small">Imballaggi in PET</p></div>
 <div style="background:#E6EFEA;border-radius:20px;padding:24px 28px;display:flex;align-items:flex-end;"><p class="small">Tubi in PVC</p></div>
 <div style="background:#E6EFEA;border-radius:20px;padding:24px 28px;display:flex;align-items:flex-end;"><p class="small">Pellicole per l’agricoltura</p></div>
