@@ -43,6 +43,20 @@
   .chip.ok{background:#B9501C;color:#fff}
   .sol{display:block;font-size:16px;color:#B9501C;font-weight:700;margin-top:4px}
   .bar.giusta .lab::after{content:'✓ risposta corretta';font-size:20px;color:#B9501C;margin-left:8px}
+  #mercato{flex:1;display:flex;flex-direction:column;gap:0;padding:24px 32px;background:#FDFDFB}
+  #mercato .top{display:flex;justify-content:space-between;align-items:baseline}
+  #mercato .top b{font-size:22px;letter-spacing:2px;color:#B9501C}
+  #mercato .top span{font-size:22px;color:#43524E}
+  #mercato h4{margin:14px 0 4px;font-size:24px;color:#12302C}
+  .mrow{display:grid;grid-template-columns:400px 1fr 116px;gap:14px;align-items:center;margin:5px 0}
+  .mrow .l{font-size:24px;font-weight:600;color:#12302C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mrow .t{height:30px;background:#E6EFEA;border-radius:8px;overflow:hidden}
+  .mrow .f{height:100%;background:#1F7A6E;border-radius:8px;transition:width .6s}
+  .mrow .v{font-size:22px;font-weight:700;color:#12302C}
+  .mrow.ok .f{background:#B9501C}
+  .mrow.ok .l{color:#B9501C}
+  .mrow.ok .l::before{content:'✓ '}
+  .mnone{font-size:22px;color:#8A9893;margin:6px 0}
 </style>
 </head>
 <body>
@@ -56,6 +70,7 @@
 <div id="cloud"><span id="empty">In attesa delle prime risposte…</span></div>
 <div id="bars" hidden></div>
 <div id="tabella" hidden></div>
+<div id="mercato" hidden></div>
 <footer>
   <span id="count">0 risposte</span><span id="err"></span><span class="sp"></span>
   <span id="hint">Passa sopra una parola per vedere quante volte è stata scritta · clic per nasconderla</span>
@@ -64,7 +79,7 @@
   <button id="ricomincia">Ricomincia</button>
   <button id="schermo">Schermo intero</button>
 </footer>
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <script>
   const a = nuvolaAttivita(), info = NUVOLA.attivita[a] || {domanda:'Nuvola di parole'};
   document.getElementById('domanda').textContent = info.domanda;
@@ -85,6 +100,36 @@
     document.getElementById('cloud').hidden = true; document.getElementById('tabella').hidden = false;
     document.getElementById('hint').hidden = true; document.getElementById('mostra').hidden = true;
     document.getElementById('giusta').hidden = false; document.getElementById('giusta').textContent = 'Mostra soluzioni';
+  }
+  const MQ = new URLSearchParams(location.search).get('m');
+  const MERCATO = tabella && MQ && (info.mercati || []).find(x => x.id === MQ);
+  if (MERCATO) {
+    document.querySelector('header').hidden = true; document.querySelector('footer').hidden = true;
+    document.getElementById('tabella').hidden = true; document.getElementById('mercato').hidden = false;
+  }
+  addEventListener('message', e => { if (e.origin === location.origin && e.data && 'nuvolaGiusta' in e.data) { mostraGiusta = !!e.data.nuvolaGiusta; render(); } });
+  function renderMercato(){
+    const m = MERCATO, box = document.getElementById('mercato'); box.textContent = '';
+    const agg = {cr4:{}, bar:{}, forma:{}};
+    last.forEach(r => { const p = String(r.parola).split('-'); if (p.length === 3 && p[0] === m.id && agg[p[1]]) agg[p[1]][p[2]] = (agg[p[1]][p[2]]||0) + Number(r.n); });
+    const tot = o => Object.values(o).reduce((s,x)=>s+x,0);
+    const n = Math.max(tot(agg.cr4), tot(agg.bar), tot(agg.forma));
+    const top = document.createElement('div'); top.className = 'top';
+    const tb = document.createElement('b'); tb.textContent = 'LE VOSTRE RISPOSTE'; const ts = document.createElement('span'); ts.textContent = n + (n===1 ? ' studente' : ' studenti');
+    top.append(tb, ts); box.appendChild(top);
+    const abbr = {cp:'Conc. perfetta', cmp:'Conc. monop. poco concentrata', cmc:'Conc. monop. concentrata', ol:'Oligopolio', mo:'Monopolio'};
+    [['cr4','CR4', k => k + '%', m.cr4], ['bar','Barriere all’entrata?', k => k === 'si' ? 'Sì' : 'No', m.barriere], ['forma','Forma di mercato', k => abbr[k] || k, m.forma]].forEach(([q, titolo, lab, ok]) => {
+      const h = document.createElement('h4'); h.textContent = titolo; box.appendChild(h);
+      const o = agg[q], t = tot(o);
+      if (!t) { const e = document.createElement('p'); e.className = 'mnone'; e.textContent = 'Nessuna risposta'; box.appendChild(e); return; }
+      Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0, q === 'bar' ? 2 : 3).forEach(([k,v]) => {
+        const row = document.createElement('div'); row.className = 'mrow' + (mostraGiusta && String(k) === String(ok) ? ' ok' : '');
+        const l = document.createElement('div'); l.className = 'l'; l.textContent = lab(k);
+        const tr = document.createElement('div'); tr.className = 't'; const f = document.createElement('div'); f.className = 'f'; f.style.width = Math.round(v/t*100) + '%'; tr.appendChild(f);
+        const val = document.createElement('div'); val.className = 'v'; val.textContent = Math.round(v/t*100) + '% (' + v + ')';
+        row.append(l, tr, val); box.appendChild(row);
+      });
+    });
   }
   document.getElementById('giusta').onclick = () => { mostraGiusta = !mostraGiusta; document.getElementById('giusta').textContent = (mostraGiusta ? 'Nascondi ' : 'Mostra ') + (tabella ? 'soluzioni' : 'risposta corretta'); render(); };
   function renderBars(){
@@ -107,7 +152,7 @@
     last.forEach(r => { const p = String(r.parola).split('-'); if (p.length !== 3 || !agg[p[0]] || !agg[p[0]][p[1]]) return; agg[p[0]][p[1]][p[2]] = (agg[p[0]][p[1]][p[2]]||0) + Number(r.n); });
     const tot = o => Object.values(o).reduce((s,x)=>s+x,0);
     const coppie = Math.max(0, ...info.mercati.map(m => Math.max(tot(agg[m.id].forma), tot(agg[m.id].cr4), tot(agg[m.id].bar))));
-    document.getElementById('count').textContent = coppie + (coppie===1 ? ' coppia ha risposto' : ' coppie hanno risposto');
+    document.getElementById('count').textContent = coppie + (coppie===1 ? ' studente ha risposto' : ' studenti hanno risposto');
     const t = document.createElement('table'), hr = document.createElement('tr');
     ['MERCATO','CR4','BARRIERE?','FORMA DI MERCATO'].forEach(x => { const th = document.createElement('th'); th.textContent = x; hr.appendChild(th); });
     t.appendChild(hr);
@@ -134,6 +179,7 @@
     box.appendChild(t);
   }
   function render(){
+    if (MERCATO) return renderMercato();
     if (tabella) return renderTab();
     if (scelta) return renderBars();
     const cloud = document.getElementById('cloud'); cloud.textContent = '';
@@ -167,7 +213,7 @@
   if (qs.get('embed') === '1') {
     document.getElementById('schermo').hidden = true; document.getElementById('hint').hidden = true;
     // nella slide (1920×1080) testo più grande; la tabella dell'esercizio un po' meno, per farla stare tutta
-    document.documentElement.style.zoom = tabella ? '1.15' : '1.5';
+    document.documentElement.style.zoom = MERCATO ? '1' : (tabella ? '1.15' : '1.5');
     const st = document.createElement('style'); st.textContent = '.bar{grid-template-columns:minmax(440px,42%) 1fr 170px}'; document.head.appendChild(st);
     addEventListener('keydown', e => { try { parent.postMessage({nuvolaKey: e.key}, location.origin); } catch(_){} });
   }

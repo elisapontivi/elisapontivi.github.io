@@ -29,8 +29,8 @@ window.NUVOLA = Object.freeze({
     },
     'esercizio': {
       tipo: 'tabella',
-      domanda: 'Esercizio a coppie: classificate il mercato',
-      consiglio: 'Per ogni mercato: calcolate il CR4, dite se ci sono barriere all’entrata e scegliete la forma. Una sola risposta per coppia.',
+      domanda: 'Esercizio: classificate il mercato',
+      consiglio: 'Per ogni mercato: calcolate il CR4, dite se ci sono barriere all’entrata e scegliete la forma. Ognuno risponde dal proprio telefono.',
       forme: {
         cp: 'Concorrenza perfetta (o quasi)',
         cmp: 'Concorrenza monopolistica poco concentrata',
