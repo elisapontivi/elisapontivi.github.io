@@ -49,7 +49,7 @@ a:focus-visible{outline:3px solid #d99a2b;outline-offset:3px}
 <p class="ey">Discipline turistiche aziendali · a.s. 2026/27</p>
 <h1>Il materiale della 5ª Turismo</h1>
 <p class="sub">Video spiegati e documenti da scaricare per studiare e prepararsi alla seconda prova.</p>
-<nav><a href="#video">Video</a><a href="#documenti">Documenti da scaricare</a></nav>
+<nav><a href="#video">Video</a><a href="#documenti">Documenti da scaricare</a><a href="#verifiche">Le mie verifiche</a></nav>
 
 <section id="video" aria-labelledby="video-h">
 <h2 id="video-h">Video</h2>
@@ -60,6 +60,18 @@ a:focus-visible{outline:3px solid #d99a2b;outline-offset:3px}
 <h2 id="doc-h">Documenti da scaricare</h2>
 <p class="desc">Si aprono nel browser: da lì puoi salvarli o stamparli.</p>
 <ul class="docs" id="docs"></ul>
+</section>
+
+<section id="verifiche" aria-labelledby="ver-h">
+<h2 id="ver-h">Le mie verifiche</h2>
+<p class="desc" id="verDesc">Le tue verifiche corrette, con i commenti. Le vedi solo tu.</p>
+<ul class="docs" id="verList"></ul>
+<form id="verForm" class="card" hidden novalidate>
+  <label for="verCode" style="display:block;font-weight:700;margin:0 0 6px">Per aprirle scrivi di nuovo il tuo compleanno (gg/mm)</label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="verCode" inputmode="numeric" autocomplete="off" placeholder="gg/mm" style="font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:inherit;width:9em">
+  <button type="submit" class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:700">Apri</button></div>
+</form>
+<p class="desc" id="verMsg" role="status"></p>
 </section>
 
 <footer class="foot"><span>5ª Turismo · Materiale di classe</span><span>Prof.ssa Elisa Pontivi</span></footer>
@@ -149,6 +161,56 @@ VIDEOS.forEach((d, i) => {
   box.append(wrap);
   track(v, d.key);
 });
+
+/* LE MIE VERIFICHE: riusa i PDF cifrati del sito valutazioni-5tur-2627.
+   Ogni PDF si apre solo con il compleanno (gg/mm) dello studente: nessun altro può leggerlo. */
+(() => {
+  const BASE = "../valutazioni-5tur-2627/";
+  const list = document.getElementById("verList"), msg = document.getElementById("verMsg"), form = document.getElementById("verForm");
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let D = null, n = null;
+  const codesOf = t => { const d = String(t).match(/\d+/g) || [];
+    if (d.length === 1 && [4, 6, 8].includes(d[0].length)) return [d[0].slice(0, 4)];
+    if (d.length >= 2 && +d[0] >= 1 && +d[0] <= 31 && +d[1] >= 1 && +d[1] <= 12) return [d[0].padStart(2, "0") + d[1].padStart(2, "0")];
+    return []; };
+  async function apri(codici) {
+    const mine = D.valutazioni.filter(v => v.file[n]);
+    if (!mine.length) { msg.textContent = "Non ci sono ancora verifiche da vedere."; return true; }
+    for (const code of codici) {
+      try {
+        const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(D.sali[n]), iterations: D.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        const items = [];
+        for (const v of mine) {
+          const r = await fetch(BASE + "v/" + v.id + "/" + v.file[n].f + ".bin");
+          if (!r.ok) throw Error("rete");
+          const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(v.file[n].i) }, key, await r.arrayBuffer());
+          items.push({ v, url: URL.createObjectURL(new Blob([pt], { type: "application/pdf" })) });
+        }
+        list.innerHTML = "";
+        items.forEach(({ v, url }) => {
+          const li = el("li"), dv = el("div");
+          dv.append(el("b", null, v.titolo), el("small", null, "PDF · solo per te"));
+          const a = el("a", "btn", "Scarica il PDF"); a.href = url; a.download = "verifica_" + v.id + "_n" + String(n).padStart(2, "0") + ".pdf";
+          li.append(dv, a); list.append(li);
+        });
+        msg.textContent = ""; form.hidden = true; return true;
+      } catch (e) { if (e.message === "rete") { msg.textContent = "Non riesco a caricare le verifiche. Riprova tra poco."; return true; } }
+    }
+    return false;
+  }
+  window.Accesso && Accesso.ready.then(async p => {
+    if (p.role !== "student") { msg.textContent = "Qui ogni studente vede solo le proprie verifiche, che si aprono con il suo compleanno."; return; }
+    n = String(p.student);
+    msg.textContent = "Caricamento…";
+    try { D = await (await fetch(BASE + "valutazioni.json", { cache: "no-store" })).json(); }
+    catch (e) { msg.textContent = "Non riesco a caricare le verifiche. Riprova tra poco."; return; }
+    if (!D.sali[n]) { msg.textContent = "Non ci sono ancora verifiche da vedere."; return; }
+    if (!(p.codici && p.codici.length && await apri(p.codici))) { msg.textContent = ""; form.hidden = false; }
+    form.onsubmit = async e => { e.preventDefault(); msg.textContent = "Apertura…";
+      if (!(await apri(codesOf(document.getElementById("verCode").value)))) msg.textContent = "Compleanno non corretto: scrivilo come gg/mm."; };
+  });
+})();
 
 const ul = document.getElementById("docs");
 DOCUMENTI.forEach(d => {
