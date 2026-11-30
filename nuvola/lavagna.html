@@ -192,7 +192,7 @@
     // ordine alternato: le parole più frequenti al centro
     const ordered = []; rows.forEach((r,i)=> i%2 ? ordered.push(r) : ordered.unshift(r));
     ordered.forEach(r => {
-      const s = document.createElement('span'), t = max===min ? 1 : (Number(r.n)-min)/(max-min);
+      const s = document.createElement('span'), t = max===min ? 0.3 : (Number(r.n)-min)/(max-min);
       s.textContent = r.parola;
       s.dataset.n = Number(r.n) + (Number(r.n)===1 ? ' risposta' : ' risposte') + ' · clic per nascondere';
       s.style.fontSize = Math.round(small + t*(big-small)) + 'px';
