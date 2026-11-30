@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economia per la Biologia – Lezione 5: le forme di mercato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#12302C;--paper:#F7F8F5;--paper2:#E6EFEA;--teal:#1F7A6E;--accent:#B9501C;--muted:#43524E;--soft:#CFE3DD;--card:#FDFDFB;}
+body{font-family:'Inter',Arial,sans-serif;color:var(--muted);}
+section{background:var(--paper);padding:128px;display:flex;flex-direction:column;}
+section.alt{background:var(--paper2);}
+section.dark{background:var(--ink);color:var(--soft);}
+section.foot{padding:128px 128px 160px;}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:3px;color:var(--accent);}
+.dark .eyebrow{color:#F2A66E;}
+h1{font-family:'Space Grotesk',Arial,sans-serif;font-size:104px;font-weight:700;line-height:1.05;color:var(--ink);}
+h2{font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.1;color:var(--ink);margin-top:16px;}
+.dark h1,.dark h2{color:#F7F8F5;}
+h3{font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;font-weight:600;line-height:1.15;color:var(--ink);}
+p{font-size:34px;line-height:1.4;}
+.lead{font-size:40px;line-height:1.35;margin-top:32px;max-width:1500px;}
+.dark .lead{color:var(--soft);}
+.small{font-size:30px;line-height:1.4;}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5E6E6A;}
+.dark .source{color:#9FBDB5;}
+.row{display:flex;gap:36px;margin-top:64px;}
+.col{display:flex;flex-direction:column;gap:24px;}
+.card{flex:1;background:var(--card);border-radius:20px;padding:44px;display:flex;flex-direction:column;gap:16px;box-shadow:0 4px 16px rgba(18,48,44,0.08);}
+.alt .card{background:#F7F8F5;}
+.card.ink{background:var(--ink);}
+.card.ink h3{color:#F7F8F5;}
+.card.ink p{color:var(--soft);}
+.card.teal{background:var(--teal);}
+.card.teal h3{color:#FFFFFF;}
+.card.teal p{color:#E3F2EE;}
+.card .k{font-size:24px;font-weight:600;letter-spacing:2px;color:var(--accent);}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:160px;font-weight:700;line-height:1;color:var(--ink);}
+.dark .big{color:#F2A66E;}
+.note{background:#FBE9DD;border-radius:16px;padding:24px 32px;font-size:28px;color:#5A2A10;margin-top:40px;}
+.pill{font-size:24px;font-weight:600;background:var(--ink);color:#F7F8F5;border-radius:999px;padding:8px 24px;}
+.num{font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;font-weight:700;color:#F7F8F5;background:var(--teal);border-radius:999px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.item{display:flex;gap:28px;align-items:flex-start;}
+.item p{font-size:32px;}
+table{font-size:26px;color:var(--ink);margin-top:40px;width:1664px;}
+tr.head{background:var(--ink);}
+th{color:#F7F8F5;font-weight:600;}
+tr.band{background:#EEF3F0;}
+.legend{display:flex;flex-direction:column;gap:14px;}
+.sw{display:flex;gap:16px;align-items:center;}
+.dot{width:28px;height:28px;border-radius:6px;flex-shrink:0;}
+.sw p{font-size:28px;}
+.rise{animation:rise 600ms ease-out both;}
+@keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.fragment{opacity:0;}
+.fragment.visible{opacity:1;transition:opacity 400ms;}
+section.t-bar{background:#FBEDE3;}
+section.t-prezzo{background:#E3ECF5;}
+section.t-prod{background:#ECE7F4;}
+.t-bar .eyebrow{color:#A3401A;}
+.t-prezzo .eyebrow{color:#2C5F8A;}
+.t-prod .eyebrow{color:#5E4387;}
+.t-prezzo .num{background:#2C5F8A;}
+.t-prod .num{background:#5E4387;}
+.wm{position:absolute;left:1172px;top:520px;width:620px;font-family:'Space Grotesk',Arial,sans-serif;font-size:400px;font-weight:700;line-height:1;text-align:right;}
+.t-bar .wm{color:#F5D7C3;}
+.t-prezzo .wm{color:#C9DAEC;}
+.t-prod .wm{color:#D8CCE9;}
+
+html,body{margin:0;height:100%;background:#0B1D1A;overflow:hidden}
+*{box-sizing:border-box;margin:0}
+h2{margin-top:16px}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;isolation:isolate;display:none}
+#stage>section.cur{display:flex}
+.wm{z-index:-1}
+x-shape{display:block}
+x-shape[kind="arrow-left"]{clip-path:polygon(0 50%,40% 0,40% 28%,100% 28%,100% 72%,40% 72%,40% 100%)}
+x-shape[kind="arrow-right"]{clip-path:polygon(100% 50%,60% 0,60% 28%,0 28%,0 72%,60% 72%,60% 100%)}
+x-shape[kind="ellipse"]{border-radius:50%}
+img.vuota{display:none}
+video.clip{cursor:pointer}
+.ris{position:absolute;inset:0;background:#F7F8F5;z-index:20;opacity:0;pointer-events:none;transition:opacity .35s}
+.ris.on{opacity:1;pointer-events:auto}
+.ris iframe{width:1920px;height:1080px;border:0;display:block}
+.risbtn{position:absolute;right:40px;top:36px;z-index:21;font:600 24px 'Inter',Arial,sans-serif;padding:12px 22px;border-radius:999px;border:0;background:#B9501C;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ris.on+.risbtn{display:none}
+#bar{position:fixed;left:14px;top:10px;display:flex;gap:6px;align-items:center;font:14px system-ui,sans-serif;color:#CFE3DD;opacity:.25;transition:opacity .3s;z-index:50}
+#bar:hover{opacity:1}
+#bar button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid #4A6A63;background:#12302C;color:#F7F8F5;cursor:pointer}
+#note{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(11,29,26,.96);color:#F7F8F5;font:18px/1.5 system-ui,sans-serif;padding:16px 24px 48px;z-index:40;display:none;white-space:pre-wrap}
+#note.on{display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" data-n="1" data-note="Presentarsi: oggi sostituisco la prof.ssa Pesaro. Ricordare che sulla piattaforma è aperta l’aula online per chi segue da remoto. Raccogliere le firme con il foglio presenze.">
+<div style="display:flex;flex-direction:column;justify-content:space-between;flex:1;">
+<div>
+<p class="eyebrow">ECONOMIA PER LA BIOLOGIA · LEZIONE 5</p>
+<h1 style="margin-top:40px;max-width:1500px;">Come funziona un mercato e che cosa ne determina la forma</h1>
+</div>
+<div>
+<p class="small" style="color:#CFE3DD;">Corso di laurea in Scienze biologiche · a.a. 2026/2027 · Università degli Studi dell’Insubria</p>
+<p class="small" style="color:#CFE3DD;margin-top:8px;">Corso della prof.ssa Giulia Pesaro · lezione a cura di Elisa Pontivi</p>
+</div>
+</div>
+
+</section>
+<section id="apertura" class="dark" data-n="2" data-note="Gli studenti inquadrano il QR code e votano dal telefono. I voti si vedono aprendo in un’altra scheda https://elisapontivi.github.io/nuvola/lavagna.html?a=insulina (non premere ancora «Mostra risposta corretta»). Non dare la risposta: arriva nella slide sull’insulina, nella parte sulle barriere all’entrata; lì si può tornare alla lavagna e premere «Mostra risposta corretta». Risposta corretta: A, tre imprese (Eli Lilly, Novo Nordisk, Sanofi).">
+<p class="eyebrow">UNA DOMANDA PER COMINCIARE · INQUADRATE IL QR CODE</p>
+<h2 style="max-width:1560px;">Quante imprese producono la maggior parte dell’insulina usata nel mondo?</h2>
+<div class="row" style="align-items:center;gap:72px;">
+<div class="col" style="flex:1;gap:24px;">
+<div class="card ink" style="border:3px solid #2E5A53;padding:32px 40px;"><h3>A · circa 3</h3></div>
+<div class="card ink" style="border:3px solid #2E5A53;padding:32px 40px;"><h3>B · circa 30</h3></div>
+<div class="card ink" style="border:3px solid #2E5A53;padding:32px 40px;"><h3>C · più di 300</h3></div>
+</div>
+
+<div class="col" style="gap:14px;align-items:center;flex-shrink:0;"><img src="../nuvola/qr-insulina.png" alt="QR code per votare: elisapontivi.github.io/nuvola" style="width:400px;height:400px;border-radius:20px;background:#FFFFFF;object-fit:contain;box-shadow:0 4px 16px rgba(18,48,44,0.18);"><p style="font-size:24px;color:#CFE3DD;">elisapontivi.github.io/nuvola</p></div>
+</div>
+
+<div class="ris" data-src="../nuvola/lavagna.html?a=insulina&embed=1"><iframe title="Risultati in diretta"></iframe></div><button class="risbtn" type="button">Risultati in diretta ▸</button></section>
+<section id="ripasso" data-n="3" data-note="Ripasso rapido: domanda, offerta e curva di offerta sono state spiegate dalla prof.ssa Pesaro nelle lezioni precedenti. Chiedere a uno studente di disegnare alla lavagna l’incrocio domanda-offerta.">
+<p class="eyebrow">RIPASSO</p>
+<h2>Le parole che usiamo da due settimane</h2>
+<div class="row">
+<div class="card"><p class="k">MERCATO</p><p>L’insieme degli strumenti con cui acquirenti e venditori entrano in contatto per scambiare beni o servizi</p></div>
+<div class="card"><p class="k">DOMANDA</p><p>Quanto i consumatori vogliono comprare a ogni livello di prezzo</p></div>
+<div class="card"><p class="k">OFFERTA</p><p>Quanto i produttori vogliono vendere a ogni livello di prezzo</p></div>
+<div class="card ink"><p class="k" style="color:#F2A66E;">PREZZO DI EQUILIBRIO</p><p>Il prezzo a cui la quantità offerta è uguale alla quantità domandata</p></div>
+</div>
+
+</section>
+<section id="equilibrio" data-n="4" data-note="Tre clic: prima compare la domanda, poi l’offerta, poi l’equilibrio. Funzioni di esempio con numeri semplici: domanda Q = 100 − 2P, offerta Q = 20 + 2P. All’equilibrio la quantità domandata è uguale a quella offerta: 100 − 2P = 20 + 2P, quindi 4P = 80, P* = 20 e Q* = 60. Domanda alla classe prima del terzo clic: dove si incontrano? Si può chiedere a uno studente di risolvere l’equazione. Messaggio: al prezzo di equilibrio tutto quello che si offre viene comprato, senza eccessi di domanda né di offerta. Se il prezzo fosse più alto ci sarebbe un eccesso di offerta, se fosse più basso un eccesso di domanda.">
+<p class="eyebrow">RIPASSO · L’EQUILIBRIO DI MERCATO</p>
+<h2>Dove si incontrano domanda e offerta</h2>
+<div class="row" style="margin-top:40px;gap:56px;align-items:flex-start;">
+<div style="position:relative;width:960px;height:640px;flex-shrink:0;">
+<svg aria-label="Assi del grafico: prezzo in verticale, quantità in orizzontale" width="960" height="640" viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;"><line x1="80" y1="20" x2="80" y2="560" stroke="#12302C" stroke-width="4"/><line x1="80" y1="560" x2="920" y2="560" stroke="#12302C" stroke-width="4"/><path d="M80 12 L70 32 L90 32 Z" fill="#12302C"/><path d="M930 560 L910 550 L910 570 Z" fill="#12302C"/></svg>
+<p style="position:absolute;left:20px;top:0;width:50px;font-size:32px;font-weight:600;color:#12302C;">P</p>
+<p style="position:absolute;left:900px;top:575px;width:50px;font-size:32px;font-weight:600;color:#12302C;">Q</p>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:0;top:0;width:960px;height:640px;">
+<svg aria-label="Curva di domanda, inclinata verso il basso" width="960" height="640" viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;"><line x1="80" y1="40" x2="880" y2="560" stroke="#1F7A6E" stroke-width="8" stroke-linecap="round"/></svg>
+<p style="position:absolute;left:150px;top:30px;width:340px;font-size:28px;font-weight:600;color:#1F7A6E;">Domanda</p>
+</div>
+<div class="fragment" data-fragment-index="2" style="position:absolute;left:0;top:0;width:960px;height:640px;">
+<svg aria-label="Curva di offerta, inclinata verso l’alto" width="960" height="640" viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;"><line x1="240" y1="560" x2="880" y2="144" stroke="#B9501C" stroke-width="8" stroke-linecap="round"/></svg>
+<p style="position:absolute;left:720px;top:120px;width:220px;font-size:28px;font-weight:600;color:#B9501C;">Offerta</p>
+</div>
+<div class="fragment" data-fragment-index="3" style="position:absolute;left:0;top:0;width:960px;height:640px;">
+<svg aria-label="Punto di equilibrio con prezzo 20 e quantità 60" width="960" height="640" viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;"><line x1="80" y1="352" x2="560" y2="352" stroke="#12302C" stroke-width="3" stroke-dasharray="10 10"/><line x1="560" y1="352" x2="560" y2="560" stroke="#12302C" stroke-width="3" stroke-dasharray="10 10"/><circle cx="560" cy="352" r="16" fill="#12302C"/></svg>
+<p style="position:absolute;left:510px;top:286px;width:60px;font-size:32px;font-weight:700;color:#12302C;">E</p>
+<p style="position:absolute;left:0;top:334px;width:76px;font-size:24px;font-weight:700;color:#12302C;">P*=20</p>
+<p style="position:absolute;left:510px;top:575px;width:120px;font-size:24px;font-weight:700;color:#12302C;">Q*=60</p>
+</div>
+</div>
+<div class="col" style="flex:1;gap:28px;">
+<div class="card fragment" data-fragment-index="1" style="padding:28px 32px;"><p class="k">1 · DOMANDA</p><p class="small">Più il prezzo è basso, più i consumatori vogliono comprare.</p><p class="small" style="color:#1F7A6E;"><b>Q = 100 − 2P</b></p></div>
+<div class="card fragment" data-fragment-index="2" style="padding:28px 32px;"><p class="k">2 · OFFERTA</p><p class="small">Più il prezzo è alto, più le imprese vogliono vendere.</p><p class="small" style="color:#B9501C;"><b>Q = 20 + 2P</b></p></div>
+<div class="card ink fragment" data-fragment-index="3" style="padding:28px 32px;"><p class="k" style="color:#F2A66E;">3 · EQUILIBRIO</p><p class="small">100 − 2P = 20 + 2P<br><b style="color:#FFFFFF;">P* = 20 · Q* = 60</b></p></div>
+</div>
+</div>
+
+</section>
+<section id="pareto" data-n="5" data-note="Messaggio che la prof.ssa Pesaro tiene a far passare: l’efficienza dell’equilibrio è un risultato teorico e semplificato; nella realtà l’allocazione è condizionata da molti elementi, che sono il tema della lezione.">
+<p class="eyebrow">IL MERCATO COME MECCANISMO DI ALLOCAZIONE</p>
+<h2>L’equilibrio di mercato è efficiente in senso paretiano</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card" style="flex:1.3;"><h3>Efficienza (ottimalità) paretiana</h3><p>Un’allocazione è efficiente se non è possibile migliorare il benessere di qualcuno senza peggiorare quello di qualcun altro.</p><p>Se invece si può migliorare qualcuno a parità di benessere degli altri, ci sono ancora <b>miglioramenti paretiani</b> possibili.</p></div>
+<div class="card teal"><h3>Attenzione</h3><p>È un modello molto semplificato. Nella realtà l’allocazione dipende da come è fatto il mercato: chi offre, chi domanda, quante imprese ci sono, quali regole valgono.</p><p><b>È quello che vediamo oggi.</b></p></div>
+</div>
+
+</section>
+<section id="pareto-esempio" class="alt" data-n="6" data-note="Quattro clic, un caso alla volta. Prima di ogni clic chiedere alla classe: si può far stare meglio qualcuno senza peggiorare nessuno? Caso 1: sì, con le 2 mele avanzate (miglioramento paretiano), quindi non è efficiente. Caso 2: no, ogni mela in più ad Anna è una in meno a Bruno, quindi è efficiente. Caso 3: sorpresa, è efficiente anche dare tutto ad Anna, perché per migliorare Bruno bisognerebbe togliere qualcosa ad Anna. Messaggio finale, coerente con quello della prof.ssa Pesaro: l’equilibrio di mercato è efficiente, ma l’efficienza non dice nulla sull’equità, e nella realtà il risultato dipende da come è fatto il mercato.">
+<p class="eyebrow">EFFICIENZA PARETIANA · UN ESEMPIO</p>
+<h2>10 mele da dividere tra Anna e Bruno</h2>
+<div style="display:flex;gap:28px;margin-top:20px;align-items:center;">
+<div style="display:flex;gap:12px;align-items:center;"><div style="width:32px;height:32px;border-radius:16px;background:#1F7A6E;"></div><p class="small">Anna</p></div>
+<div style="display:flex;gap:12px;align-items:center;"><div style="width:32px;height:32px;border-radius:16px;background:#B9501C;"></div><p class="small">Bruno</p></div>
+<div style="display:flex;gap:12px;align-items:center;"><div style="width:32px;height:32px;border-radius:16px;background:#C9D3D0;"></div><p class="small">Avanzano</p></div>
+<p class="small" style="color:#5E6E6A;">· a tutti e due le mele piacciono</p>
+</div>
+<div class="row" style="margin-top:36px;align-items:stretch;">
+<div class="card fragment" data-fragment-index="1"><div style="display:grid;grid-template-columns:repeat(5,40px);gap:12px;"><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div><div style="width:40px;height:40px;border-radius:20px;background:#C9D3D0;"></div><div style="width:40px;height:40px;border-radius:20px;background:#C9D3D0;"></div></div><h3>Anna 4 · Bruno 4</h3><p class="small"><b style="color:#B9501C;">Non efficiente.</b> Le 2 mele avanzate possono far stare meglio qualcuno senza togliere nulla all’altro.</p></div>
+<div class="card fragment" data-fragment-index="2"><div style="display:grid;grid-template-columns:repeat(5,40px);gap:12px;"><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div><div style="width:40px;height:40px;border-radius:20px;background:#B9501C;"></div></div><h3>Anna 5 · Bruno 5</h3><p class="small"><b style="color:#1F7A6E;">Efficiente.</b> Per dare una mela in più ad Anna bisogna toglierla a Bruno.</p></div>
+<div class="card ink fragment" data-fragment-index="3"><div style="display:grid;grid-template-columns:repeat(5,40px);gap:12px;"><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div><div style="width:40px;height:40px;border-radius:20px;background:#1F7A6E;"></div></div><h3>Anna 10 · Bruno 0</h3><p class="small" style="color:#CFE3DD;"><b style="color:#F2A66E;">Anche questa è efficiente!</b> Nessuno può migliorare senza far peggiorare Anna.</p></div>
+</div>
+<p class="note fragment" data-fragment-index="4"><b>Efficiente non vuol dire equo:</b> l’efficienza paretiana dice se si sprecano risorse, non se sono divise in modo giusto.</p>
+
+</section>
+<section id="settore" class="alt" data-n="7" data-note="Due clic. Primo clic: la parola «settore» si sottolinea e compare la definizione. Il settore riunisce tutti i soggetti di offerta (tutte le imprese che producono una certa tipologia di bene o servizio) e tutti i soggetti di domanda (tutti quelli che vogliono acquisirlo). È la definizione della prof.ssa Pesaro: il mercato come luogo di incontro di tutti i produttori e di tutti i soggetti di domanda di un bene o servizio. Secondo clic: ricordare che sui settori di mercato nell’elaborato ci sono domande specifiche.">
+<p class="eyebrow">DAL SINGOLO AL SETTORE</p>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:56px;">
+<div>
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:80px;font-weight:600;line-height:1.15;color:#12302C;">Un’impresa non opera mai da sola,</p>
+<div style="display:flex;gap:28px;align-items:flex-end;">
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:80px;font-weight:600;line-height:1.15;color:#12302C;">ma all’interno di un</p>
+<div style="position:relative;">
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:80px;font-weight:700;line-height:1.15;color:#B9501C;">settore</p>
+<div class="fragment" data-fragment-index="1" style="position:absolute;left:0;top:96px;width:300px;height:12px;border-radius:6px;background:#B9501C;"></div>
+</div>
+</div>
+</div>
+<div class="card ink fragment" data-fragment-index="1" style="padding:40px 48px;flex:none;">
+<p class="k" style="color:#F2A66E;">SETTORE DI MERCATO</p>
+<p style="color:#F7F8F5;font-size:38px;line-height:1.35;">L’insieme di <b>tutte le imprese</b> che producono un certo bene o servizio e di <b>tutti i soggetti</b> che vogliono acquistarlo.</p>
+</div>
+<p class="note fragment" data-fragment-index="2" style="margin-top:0;"><b>Per l’elaborato:</b> sui settori di mercato ci sono domande specifiche.</p>
+</div>
+
+</section>
+<section id="settori-def" data-n="8" data-note="Due clic. All’inizio si vede il settore in senso ampio, le plastiche, che contiene tanti settori più piccoli. Primo clic: si illumina il settore in senso stretto, le bioplastiche, cioè le imprese che producono lo stesso bene. Secondo clic: la curva di offerta del settore è la somma delle produzioni delle singole imprese. Ricordare che settori diversi sono fatti di imprese diverse per numero e dimensione. Chiedere alla classe un altro esempio: vaccini a mRNA dentro il farmaceutico, sementi biologiche dentro le sementi.">
+<p class="eyebrow">SETTORI DI MERCATO</p>
+<h2>Un settore si può guardare da vicino o da lontano</h2>
+<div class="row" style="align-items:stretch;gap:56px;margin-top:48px;">
+<div style="flex:1;border:4px solid #1F7A6E;border-radius:28px;padding:36px 40px;display:flex;flex-direction:column;gap:24px;background:#FDFDFB;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;"><h3 style="color:#1F7A6E;">Plastiche</h3><p style="font-size:24px;font-weight:600;color:#1F7A6E;">SENSO AMPIO</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;">
+<div class="fragment" data-fragment-index="1" style="border:4px solid #B9501C;background:#FBE9DD;border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;"><h3 style="color:#B9501C;">Bioplastiche</h3><p style="font-size:24px;font-weight:600;color:#B9501C;">SENSO STRETTO</p></div>
+<div style="background:#E6EFEA;border-radius:20px;padding:24px 28px;display:flex;align-items:flex-end;"><p class="small">Imballaggi in PET</p></div>
+<div style="background:#E6EFEA;border-radius:20px;padding:24px 28px;display:flex;align-items:flex-end;"><p class="small">Tubi in PVC</p></div>
+<div style="background:#E6EFEA;border-radius:20px;padding:24px 28px;display:flex;align-items:flex-end;"><p class="small">Pellicole per l’agricoltura</p></div>
+</div>
+</div>
+<div class="col" style="flex:0.85;gap:24px;">
+<div class="card"><p class="k">SENSO AMPIO</p><p class="small">Le imprese di un intero sistema di produzione: tutte le plastiche.</p></div>
+<div class="card fragment" data-fragment-index="1"><p class="k">SENSO STRETTO</p><p class="small">Le imprese che producono <b>lo stesso</b> bene: solo le bioplastiche.</p></div>
+<div class="card ink fragment" data-fragment-index="2"><p class="k" style="color:#F2A66E;">OFFERTA DEL SETTORE</p><p class="small" style="color:#CFE3DD;">È la <b style="color:#FFFFFF;">somma</b> delle produzioni delle imprese che ne fanno parte.</p></div>
+</div>
+</div>
+
+</section>
+<section id="elementi-settore" class="alt" data-n="9" data-note="A sinistra il cuore del settore, le quattro caratteristiche che lo definiscono. A destra le cose che lo influenzano, ognuna con un esempio tratto dall’energia elettrica, che è l’esempio guida della parte successiva. Secondo la prof.ssa Pesaro contano soprattutto queste prime due colonne; le regole (sistema di regolamentazione e sistema istituzionale) basta accennarle, ma nell’energia sono importanti: le tariffe della rete, per esempio, le decide un’autorità pubblica. Si può chiedere alla classe di provare a fare lo stesso per un altro settore, per esempio le sementi.">
+<p class="eyebrow">SETTORI DI MERCATO</p>
+<h2>Che cosa caratterizza un settore</h2>
+<div class="row" style="align-items:stretch;gap:40px;margin-top:40px;">
+<div class="card ink" style="flex:0 0 540px;justify-content:center;">
+<p class="k" style="color:#F2A66E;">IL SETTORE</p>
+<ul style="font-size:30px;line-height:1.5;color:#F7F8F5;"><li>Tipo di prodotto</li><li>Tipo di produzione</li><li>Numero e tipo di imprese</li><li>Numero e tipo di chi domanda</li></ul>
+</div>
+<x-shape kind="arrow-left" style="background:#B9501C;width:72px;height:40px;align-self:center;flex-shrink:0;"></x-shape>
+<div class="col" style="flex:1;gap:12px;">
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;padding:0 24px;"><p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#B9501C;">CHE COSA LO INFLUENZA</p><p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#1F7A6E;">NELL’ENERGIA ELETTRICA</p></div>
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;background:#FDFDFB;border-radius:16px;padding:12px 24px;box-shadow:0 2px 10px rgba(18,48,44,0.06);"><p style="font-size:26px;font-weight:600;color:#12302C;line-height:1.25;">Tecnologie disponibili e quanto sono innovative</p><p style="font-size:24px;color:#43524E;line-height:1.3;">Pannelli solari sempre più efficienti</p></div>
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;background:#FDFDFB;border-radius:16px;padding:12px 24px;box-shadow:0 2px 10px rgba(18,48,44,0.06);"><p style="font-size:26px;font-weight:600;color:#12302C;line-height:1.25;">Risorse produttive: quali, quante, dove</p><p style="font-size:24px;color:#43524E;line-height:1.3;">Sole, vento, fiumi, gas importato</p></div>
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;background:#FDFDFB;border-radius:16px;padding:12px 24px;box-shadow:0 2px 10px rgba(18,48,44,0.06);"><p style="font-size:26px;font-weight:600;color:#12302C;line-height:1.25;">Dove si trovano le imprese</p><p style="font-size:24px;color:#43524E;line-height:1.3;">Dighe in montagna, parchi eolici sui crinali</p></div>
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;background:#FDFDFB;border-radius:16px;padding:12px 24px;box-shadow:0 2px 10px rgba(18,48,44,0.06);"><p style="font-size:26px;font-weight:600;color:#12302C;line-height:1.25;">Per che cosa si usa il prodotto</p><p style="font-size:24px;color:#43524E;line-height:1.3;">Case, fabbriche, auto elettriche</p></div>
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;background:#FDFDFB;border-radius:16px;padding:12px 24px;box-shadow:0 2px 10px rgba(18,48,44,0.06);"><p style="font-size:26px;font-weight:600;color:#12302C;line-height:1.25;">Chi lo domanda</p><p style="font-size:24px;color:#43524E;line-height:1.3;">Famiglie, imprese, enti pubblici</p></div>
+<p style="font-size:26px;padding:4px 24px 0;"><b>E le regole</b> (regolamentazione, istituzioni): nell’energia contano molto.</p>
+</div>
+</div>
+
+</section>
+<section id="energia" class="dark" data-n="10" data-note="Il settore elettrico è l’esempio guida della prof.ssa Pesaro: era un oligopolio, oggi con i tanti piccoli produttori (fotovoltaico) è più vicino a una concorrenza monopolistica, ma molto concentrata. Lo riprendiamo alla fine parlando di concentrazione.">
+<p class="eyebrow">UN ESEMPIO CHE ATTRAVERSA TUTTA LA LEZIONE</p>
+<h2>L’energia elettrica: un settore che sta cambiando forma</h2>
+<div class="row" style="margin-top:72px;">
+<div class="card ink" style="border:3px solid #2E5A53;"><p class="k" style="color:#F2A66E;">DOMANDA RIGIDA</p><p>Dell’elettricità non possiamo fare a meno: la quantità domandata cambia poco quando cambia il prezzo</p></div>
+<div class="card ink" style="border:3px solid #2E5A53;"><p class="k" style="color:#F2A66E;">INNOVAZIONE</p><p>Dalle fonti fossili alle rinnovabili: nuove tecnologie, nuovi produttori</p></div>
+<div class="card ink" style="border:3px solid #2E5A53;"><p class="k" style="color:#F2A66E;">FORMA DI MERCATO</p><p>Da oligopolio vero e proprio a un mercato con molti produttori, ma ancora concentrato su poche grandi imprese</p></div>
+</div>
+
+</section>
+<section id="video" data-n="11" data-note="Animazione costruita con lo stesso metodo del video della prof.ssa Pesaro (youtube.com/watch?v=ELYeTo2HqYY, 1969-2019), ma fino al 2024: parte con un clic sul riquadro. Unità: TWh (1 TWh = 1 miliardo di kWh). Petrolio, carbone e gas: combustibile consumato (Energy Institute, Statistical Review of World Energy). Idroelettrico, nucleare, eolico e solare: elettricità prodotta, come nel video. Biomasse tradizionali (legna, carbone vegetale, residui agricoli): stima di Vaclav Smil, disponibile fino al 2015 e poi mantenuta costante, come fa la fonte. I numeri del 2019 differiscono di poco da quelli del video perché i dati vengono rivisti ogni anno. Risposte: 1) il petrolio, sempre primo; il carbone resta secondo e a livello mondiale non è calato; 2) il totale passa da circa 50.600 TWh nel 1965 a circa 165.000 nel 2024; 3) eolico e solare diventano visibili dopo il 2010, poi crescono in fretta.">
+<p class="eyebrow">ANIMAZIONE · 30 SECONDI</p>
+<h2>Le fonti di energia nel mondo, dal 1965 a oggi</h2>
+<div class="row" style="margin-top:48px;gap:48px;align-items:flex-start;">
+<video class="clip" poster="energia_still.png" src="energia.mp4" preload="auto" playsinline aria-label="Animazione: consumo mondiale di energia per fonte, in TWh, dal 1965 al 2024, con barre che cambiano posizione anno dopo anno" style="width:1040px;height:585px;border-radius:16px;object-fit:contain;background:#F7F8F5;box-shadow:0 4px 16px rgba(18,48,44,0.12);"></video>
+<div class="col" style="flex:1;gap:28px;">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#B9501C;">MENTRE GUARDATE, OSSERVATE</p>
+<div class="item"><div class="num">1</div><p>Quale fonte è sempre in testa?</p></div>
+<div class="item"><div class="num">2</div><p>Come cresce il totale, in basso a destra</p></div>
+<div class="item"><div class="num">3</div><p>Quando compaiono eolico e solare?</p></div>
+</div>
+</div>
+
+</section>
+<section id="italia" class="foot" data-n="12" data-note="Aggiorna il video, che si ferma al 2019. Sono i dati dell’Italia sulla produzione di elettricità. Il gas resta la prima fonte (quasi metà); il nucleare in Italia è a zero dalla fine degli anni ’80. Attenzione: in Italia il carbone è quasi sparito, ma a livello mondiale il consumo di carbone nel 2024 era ancora ai massimi: non generalizzare. Domanda alla classe: chi produce il solare? Poche grandi imprese o tanti piccoli produttori? Per l’animazione dal vivo si può aprire il grafico su Our World in Data e premere play.">
+<p class="eyebrow">E DOPO IL 2019?</p>
+<h2>Elettricità prodotta in Italia per fonte, 2000–2025 (TWh)</h2>
+<div class="row" style="margin-top:40px;gap:48px;">
+<div style="position:relative;width:1120px;height:620px;">
+<div style="position:absolute;left:80px;top:0;width:1040px;height:560px;"><svg aria-label="Produzione di elettricità in Italia per fonte, 2000-2025: il carbone si riduce quasi a zero, il solare cresce, il gas resta la prima fonte" width="1040" height="560" viewBox="0 0 1040 560" xmlns="http://www.w3.org/2000/svg"><polygon points="0.0,514.0 41.6,504.5 83.2,498.0 124.8,492.1 166.4,480.3 208.0,483.7 249.6,482.6 291.2,482.8 332.8,484.6 374.4,490.5 416.0,490.5 457.6,481.7 499.2,474.0 540.8,481.1 582.4,484.0 624.0,484.4 665.6,497.7 707.2,502.9 748.8,510.2 790.4,527.0 832.0,536.6 873.6,535.5 915.2,520.4 956.8,536.9 998.4,553.1 1040.0,553.5 1040.0,560.0 998.4,560.0 956.8,560.0 915.2,560.0 873.6,560.0 832.0,560.0 790.4,560.0 748.8,560.0 707.2,560.0 665.6,560.0 624.0,560.0 582.4,560.0 540.8,560.0 499.2,560.0 457.6,560.0 416.0,560.0 374.4,560.0 332.8,560.0 291.2,560.0 249.6,560.0 208.0,560.0 166.4,560.0 124.8,560.0 83.2,560.0 41.6,560.0 0.0,560.0" fill="#3B3B3B"/><polygon points="0.0,354.0 41.6,361.6 83.2,332.8 124.8,346.3 166.4,367.5 208.0,390.5 249.6,390.5 291.2,410.0 332.8,418.9 374.4,438.0 416.0,443.0 457.6,436.1 499.2,430.7 540.8,446.1 582.4,451.2 624.0,455.1 665.6,469.4 707.2,476.3 748.8,484.6 790.4,503.2 832.0,514.1 873.6,516.0 915.2,493.1 956.8,514.5 998.4,534.2 1040.0,541.6 1040.0,553.5 998.4,553.1 956.8,536.9 915.2,520.4 873.6,535.5 832.0,536.6 790.4,527.0 748.8,510.2 707.2,502.9 665.6,497.7 624.0,484.4 582.4,484.0 540.8,481.1 499.2,474.0 457.6,481.7 416.0,490.5 374.4,490.5 332.8,484.6 291.2,482.8 249.6,482.6 208.0,483.7 166.4,480.3 124.8,492.1 83.2,498.0 41.6,504.5 0.0,514.0" fill="#8C6D3F"/><polygon points="0.0,176.6 41.6,179.3 83.2,158.9 124.8,141.0 166.4,140.3 208.0,129.1 249.6,113.8 291.2,107.7 332.8,116.5 374.4,180.1 416.0,175.6 457.6,183.0 499.2,204.7 540.8,255.5 582.4,287.3 624.0,261.1 665.6,248.6 707.2,230.6 748.8,259.6 790.4,255.2 832.0,280.2 873.6,264.0 915.2,245.5 956.8,306.2 998.4,326.7 1040.0,322.7 1040.0,541.6 998.4,534.2 956.8,514.5 915.2,493.1 873.6,516.0 832.0,514.1 790.4,503.2 748.8,484.6 707.2,476.3 665.6,469.4 624.0,455.1 582.4,451.2 540.8,446.1 499.2,430.7 457.6,436.1 416.0,443.0 374.4,438.0 332.8,418.9 291.2,410.0 249.6,390.5 208.0,390.5 166.4,367.5 124.8,346.3 83.2,332.8 41.6,361.6 0.0,354.0" fill="#AEB8B5"/><polygon points="0.0,99.3 41.6,97.4 83.2,89.7 124.8,76.9 166.4,66.2 208.0,66.0 249.6,49.1 291.2,50.3 332.8,43.7 374.4,94.1 416.0,86.1 457.6,102.8 499.2,131.4 540.8,163.1 582.4,184.8 624.0,181.4 665.6,174.4 707.2,167.3 748.8,174.2 790.4,174.2 832.0,196.9 873.6,184.5 915.2,195.8 956.8,235.3 998.4,233.7 1040.0,249.7 1040.0,322.7 998.4,326.7 956.8,306.2 915.2,245.5 873.6,264.0 832.0,280.2 790.4,255.2 748.8,259.6 707.2,230.6 665.6,248.6 624.0,261.1 582.4,287.3 540.8,255.5 499.2,204.7 457.6,183.0 416.0,175.6 374.4,180.1 332.8,116.5 291.2,107.7 249.6,113.8 208.0,129.1 166.4,140.3 124.8,141.0 83.2,158.9 41.6,179.3 0.0,176.6" fill="#3F7FA6"/><polygon points="0.0,88.6 41.6,86.3 83.2,76.8 124.8,61.6 166.4,49.3 208.0,48.5 249.6,30.5 291.2,31.3 332.8,23.6 374.4,71.5 416.0,60.2 457.6,74.0 499.2,99.8 540.8,123.3 582.4,141.7 624.0,136.6 665.6,129.2 707.2,122.6 748.8,130.0 790.4,129.3 832.0,152.1 873.6,140.8 915.2,154.8 956.8,197.3 998.4,193.6 1040.0,212.5 1040.0,249.7 998.4,233.7 956.8,235.3 915.2,195.8 873.6,184.5 832.0,196.9 790.4,174.2 748.8,174.2 707.2,167.3 665.6,174.4 624.0,181.4 582.4,184.8 540.8,163.1 499.2,131.4 457.6,102.8 416.0,86.1 374.4,94.1 332.8,43.7 291.2,50.3 249.6,49.1 208.0,66.0 166.4,66.2 124.8,76.9 83.2,89.7 41.6,97.4 0.0,99.3" fill="#7FA36B"/><polygon points="0.0,87.6 41.6,84.2 83.2,74.4 124.8,59.1 166.4,46.1 208.0,44.4 249.6,25.3 291.2,24.3 332.8,15.1 374.4,60.1 416.0,44.2 457.6,56.8 499.2,76.3 540.8,97.2 582.4,115.1 624.0,110.7 665.6,98.3 707.2,91.5 748.8,99.0 790.4,94.0 832.0,119.2 873.6,104.2 915.2,118.9 956.8,156.0 998.4,154.8 1040.0,174.9 1040.0,212.5 998.4,193.6 956.8,197.3 915.2,154.8 873.6,140.8 832.0,152.1 790.4,129.3 748.8,130.0 707.2,122.6 665.6,129.2 624.0,136.6 582.4,141.7 540.8,123.3 499.2,99.8 457.6,74.0 416.0,60.2 374.4,71.5 332.8,23.6 291.2,31.3 249.6,30.5 208.0,48.5 166.4,49.3 124.8,61.6 83.2,76.8 41.6,86.3 0.0,88.6" fill="#1F7A6E"/><polygon points="0.0,87.6 41.6,84.2 83.2,74.3 124.8,59.0 166.4,46.0 208.0,44.4 249.6,25.2 291.2,24.2 332.8,14.8 374.4,58.9 416.0,40.9 457.6,37.9 499.2,43.3 540.8,59.5 582.4,76.1 624.0,70.5 665.6,59.6 707.2,48.8 748.8,59.4 790.4,52.5 832.0,75.6 873.6,60.4 915.2,69.7 956.8,102.3 998.4,91.8 1040.0,96.8 1040.0,174.9 998.4,154.8 956.8,156.0 915.2,118.9 873.6,104.2 832.0,119.2 790.4,94.0 748.8,99.0 707.2,91.5 665.6,98.3 624.0,110.7 582.4,115.1 540.8,97.2 499.2,76.3 457.6,56.8 416.0,44.2 374.4,60.1 332.8,15.1 291.2,24.3 249.6,25.3 208.0,44.4 166.4,46.1 124.8,59.1 83.2,74.4 41.6,84.2 0.0,87.6" fill="#E8B33A"/><line x1="0" y1="385.0" x2="1040" y2="385.0" stroke="#12302C" stroke-opacity="0.15" stroke-width="2"/><line x1="0" y1="210.0" x2="1040" y2="210.0" stroke="#12302C" stroke-opacity="0.15" stroke-width="2"/><line x1="0" y1="35.0" x2="1040" y2="35.0" stroke="#12302C" stroke-opacity="0.15" stroke-width="2"/><line x1="0" y1="559" x2="1040" y2="559" stroke="#12302C" stroke-width="2"/></svg></div>
+<p style="position:absolute;left:0;top:18px;width:70px;font-size:24px;">300</p>
+<p style="position:absolute;left:0;top:193px;width:70px;font-size:24px;">200</p>
+<p style="position:absolute;left:0;top:368px;width:70px;font-size:24px;">100</p>
+<p style="position:absolute;left:80px;top:576px;width:120px;font-size:24px;">2000</p>
+<p style="position:absolute;left:579px;top:576px;width:120px;font-size:24px;">2013</p>
+<p style="position:absolute;left:1050px;top:576px;width:90px;font-size:24px;">2025</p>
+</div>
+<div class="col" style="flex:1;gap:28px;">
+<div class="legend">
+<div class="sw"><div class="dot" style="background:#E8B33A;"></div><p>Solare</p></div>
+<div class="sw"><div class="dot" style="background:#1F7A6E;"></div><p>Eolico</p></div>
+<div class="sw"><div class="dot" style="background:#7FA36B;"></div><p>Bioenergie e altre</p></div>
+<div class="sw"><div class="dot" style="background:#3F7FA6;"></div><p>Idroelettrico</p></div>
+<div class="sw"><div class="dot" style="background:#AEB8B5;"></div><p>Gas naturale</p></div>
+<div class="sw"><div class="dot" style="background:#8C6D3F;"></div><p>Petrolio</p></div>
+<div class="sw"><div class="dot" style="background:#3B3B3B;"></div><p>Carbone</p></div>
+</div>
+<p class="small"><b>Carbone:</b> da 28 TWh nel 2018 a meno di 4 nel 2025<br><b>Solare:</b> da 24 TWh nel 2019 a 45 nel 2025</p>
+</div>
+</div>
+<p class="source">Fonte: Our World in Data, Electricity production by source — ourworldindata.org/grapher/electricity-prod-source-stacked</p>
+
+</section>
+<section id="lavoro" class="alt foot" data-n="13" data-note="Dati del primo rapporto IEA sull’occupazione nell’energia (2022), già presenti nelle slide della prof.ssa Pesaro. Collegamento: la domanda di lavoro nelle rinnovabili è cresciuta molto.">
+<p class="eyebrow">ENERGIA E LAVORO</p>
+<h2>La transizione energetica crea occupazione</h2>
+<div class="row" style="margin-top:64px;">
+<div class="card" style="align-items:flex-start;"><p class="big">2%</p><p>della forza lavoro mondiale è occupata nel settore dell’energia, sopra il livello pre-pandemia</p></div>
+<div class="card ink" style="align-items:flex-start;"><p class="big" style="color:#F2A66E;">50%</p><p>degli occupati del settore energetico lavora nelle rinnovabili</p></div>
+<div class="card teal" style="align-items:flex-start;"><h3>Nuovi lavori, nuove competenze</h3><p>La formazione è al centro delle politiche per l’occupazione nella transizione: anche per chi studia biologia e biotecnologie</p></div>
+</div>
+<p class="source">Fonte: International Energy Agency, World Energy Employment Report (settembre 2022)</p>
+
+</section>
+<section id="contesto" class="dark" data-n="14" data-note="Per questo è importante capire in che tipo di mercato si trova un’impresa, in funzione del prodotto e della sua importanza per chi lo domanda.">
+<p class="eyebrow">CHE COSA DETERMINA LA FORMA DI UN MERCATO</p>
+<h2 style="max-width:1560px;">Un’impresa si comporta in modo diverso a seconda del mercato in cui opera</h2>
+<p class="lead" style="max-width:1400px;">E lo stesso contesto decide se i consumatori, finali o altre imprese, ci guadagnano o ci perdono.</p>
+
+</section>
+<section id="tre" data-n="15" data-note="Anticipare la struttura della parte centrale: vediamo i tre elementi uno per volta. Ogni elemento ha il suo colore, che ritorna come sfondo nelle slide successive: arancio per le barriere all’entrata, azzurro per il controllo sul prezzo, lilla per la natura del prodotto. Il numero grande in basso a destra ricorda di quale elemento si sta parlando.">
+<p class="eyebrow">I TRE ELEMENTI CHE CONDIZIONANO I SETTORI</p>
+<h2>Le forme di mercato si distinguono in base a tre parametri</h2>
+<div class="row">
+<div class="card" style="background:#FBEDE3;box-shadow:none;"><div class="num" style="background:#A3401A;">1</div><h3>Barriere all’entrata</h3><p>Quanto è facile per nuove imprese entrare (e uscire) dal settore</p></div>
+<div class="card" style="background:#E3ECF5;box-shadow:none;"><div class="num" style="background:#2C5F8A;">2</div><h3>Controllo sul prezzo</h3><p>Quanto un’impresa può decidere il prezzo, anche grazie alle economie di scala</p></div>
+<div class="card" style="background:#ECE7F4;box-shadow:none;"><div class="num" style="background:#5E4387;">3</div><h3>Natura del prodotto</h3><p>Quanto è necessario, come si usa, quanto ne serve a un certo prezzo</p></div>
+</div>
+<p class="lead" style="font-size:34px;">Questi elementi cambiano l’incontro tra domanda e offerta: le quantità scambiate e il prezzo di equilibrio.</p>
+
+</section>
+<section id="barriere" class="t-bar" data-n="16" data-note="Le barriere sono un punto chiave per questi studenti (biologia, biotecnologie, futuri farmacologi): brevetti e protezionismo li toccheranno da vicino.">
+<p class="wm" aria-hidden="true">1</p>
+<p class="eyebrow">1 · BARRIERE ALL’ENTRATA</p>
+<h2>Che cosa impedisce a nuove imprese di entrare in un settore?</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card ink" style="flex:1.2;"><h3>Definizione</h3><p>Le barriere all’entrata sono restrizioni o impedimenti all’ingresso di nuove imprese concorrenti in un settore di mercato.</p></div>
+<div class="col" style="flex:1;">
+<div class="card"><p class="k">COSTI TROPPO ALTI</p><p>Entrare costa più di quanto si possa sostenere</p></div>
+<div class="card"><p class="k">IMPOSSIBILITÀ MATERIALE O ISTITUZIONALE</p><p>Brevetti, marchi, regole: non si può produrre o distribuire quel bene</p></div>
+</div>
+</div>
+
+</section>
+<section id="tocca-a-voi" class="t-bar" data-n="17" data-note="Attività da fare PRIMA di mostrare i sei tipi di barriere. Gli studenti inquadrano il QR code e scrivono le barriere che vengono loro in mente; le parole compaiono sullo schermo. Poi, con la slide successiva, si raggruppano le loro risposte nei sei tipi. Risposte attese: brevetti, autorizzazioni (EMA, AIFA), costi della ricerca, impianti, tecnologia, sperimentazioni cliniche, fiducia dei medici, contratti con le regioni e con il servizio sanitario. Le risposte si vedono in tempo reale aprendo in un’altra scheda https://elisapontivi.github.io/nuvola/lavagna.html?a=barriere (con il pulsante Schermo intero). Clic su una parola per nasconderla; Ricomincia per azzerare la nuvola. Il QR code porta a https://elisapontivi.github.io/nuvola/?a=barriere.">
+<p class="wm" aria-hidden="true">1</p>
+<p class="eyebrow">TOCCA A VOI · INQUADRATE IL QR CODE</p>
+<h2>Volete produrre un nuovo vaccino antinfluenzale in Italia. Che cosa vi impedisce di entrare nel mercato?</h2>
+<div class="row" style="align-items:center;gap:64px;">
+<div class="col" style="flex:1;gap:28px;">
+<div class="card"><p class="k">IL MERCATO</p><p class="small">Pochi grandi produttori nel mondo, acquisti in gran parte pubblici, un prodotto che deve essere sicuro per milioni di persone.</p></div>
+<div class="item"><div class="num">1</div><p>Scrivete una barriera in una o due parole</p></div>
+<div class="item"><div class="num">2</div><p>Potete mandare più risposte</p></div>
+</div>
+<div class="col" style="gap:16px;align-items:center;">
+<img src="../nuvola/qr-barriere.png" alt="QR code per rispondere: elisapontivi.github.io/nuvola" style="width:440px;height:440px;border-radius:20px;background:#FFFFFF;object-fit:contain;box-shadow:0 4px 16px rgba(18,48,44,0.12);">
+<p style="font-size:24px;color:#43524E;">elisapontivi.github.io/nuvola</p>
+</div>
+</div>
+
+<div class="ris" data-src="../nuvola/lavagna.html?a=barriere&embed=1"><iframe title="Risultati in diretta"></iframe></div><button class="risbtn" type="button">Risultati in diretta ▸</button></section>
+<section id="barriere-tipi" class="t-bar" data-n="18" data-note="Per ogni tipo, prima chiedere alla classe un esempio, poi mostrare il nostro. L’esempio sul costo dei farmaci: stima mediana di circa 985 milioni di dollari (Wouters e altri, JAMA 2020).">
+<p class="wm" aria-hidden="true">1</p>
+<p class="eyebrow">1 · BARRIERE ALL’ENTRATA</p>
+<h2>Sei tipi di barriere (1/2)</h2>
+<div class="row" style="align-items:stretch;"><div class="card"><h3>Tecnologiche</h3><p class="small">Tecnologie esclusive, economie di scala</p><div style="border-top:2px solid #D5DDD9;padding-top:20px;margin-top:8px;"><p class="small"><b style="color:#1F7A6E;">Esempio:</b> produrre insulina o vaccini richiede biotecnologie complesse che pochi padroneggiano</p></div></div><div class="card"><h3>Economiche e gestionali</h3><p class="small">Grandi capitali per iniziare, vantaggi di esperienza</p><div style="border-top:2px solid #D5DDD9;padding-top:20px;margin-top:8px;"><p class="small"><b style="color:#1F7A6E;">Esempio:</b> portare un nuovo farmaco sul mercato costa in media circa un miliardo di dollari</p></div></div><div class="card"><h3>Rapporto con la domanda</h3><p class="small">Fedeltà al marchio, difficoltà di distribuzione e di farsi conoscere</p><div style="border-top:2px solid #D5DDD9;padding-top:20px;margin-top:8px;"><p class="small"><b style="color:#1F7A6E;">Esempio:</b> molti pazienti preferiscono ancora il farmaco di marca all’equivalente con lo stesso principio attivo</p></div></div></div>
+
+</section>
+<section id="barriere-tipi-2" class="t-bar" data-n="19" data-note="Gli ultimi tre tipi sono approfonditi nei casi delle prossime slide: Parmigiano Reggiano (istituzionale e geografica) e rete elettrica (monopolio naturale).">
+<p class="wm" aria-hidden="true">1</p>
+<p class="eyebrow">1 · BARRIERE ALL’ENTRATA</p>
+<h2>Sei tipi di barriere (2/2)</h2>
+<div class="row" style="align-items:stretch;"><div class="card"><h3>Istituzionali e legali</h3><p class="small">Brevetti, marchi, protezionismo, regole di produzione</p><div style="border-top:2px solid #D5DDD9;padding-top:20px;margin-top:8px;"><p class="small"><b style="color:#1F7A6E;">Esempio:</b> il Parmigiano Reggiano DOP si può produrre solo nella zona d’origine</p></div></div><div class="card"><h3>Risorse essenziali</h3><p class="small">Controllo esclusivo di una materia prima o di una località</p><div style="border-top:2px solid #D5DDD9;padding-top:20px;margin-top:8px;"><p class="small"><b style="color:#1F7A6E;">Esempio:</b> per l’acqua minerale servono una sorgente e la concessione per sfruttarla</p></div></div><div class="card"><h3>Geografiche</h3><p class="small">Una rete esistente rende inutile costruirne un’altra: monopolio naturale</p><div style="border-top:2px solid #D5DDD9;padding-top:20px;margin-top:8px;"><p class="small"><b style="color:#1F7A6E;">Esempio:</b> la rete elettrica nazionale ad alta tensione è una sola</p></div></div></div>
+
+</section>
+<section id="insulina" class="foot t-bar" data-n="20" data-note="Rivelare la risposta del sondaggio iniziale. Nell’elaborato la prof.ssa Pesaro chiede proprio «ci sono barriere all’entrata?»: qui la si allena. Il brevetto originale sull’insulina è scaduto da molto; oggi le barriere riguardano analoghi, dispositivi, autorizzazioni e complessità produttiva. Alla scadenza dei brevetti entrano i biosimilari e la concentrazione può ridursi; in alcuni paesi a medio e basso reddito altri produttori hanno quote importanti.">
+<p class="wm" aria-hidden="true">1</p>
+<p class="eyebrow">UN CASO VICINO A VOI</p>
+<h2>Ricordate la domanda iniziale?</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card ink" style="flex:0.9;align-items:center;justify-content:center;"><p class="big" style="color:#F2A66E;font-size:200px;">3</p><p style="text-align:center;color:#F7F8F5;">imprese producono la maggior parte dell’insulina nel mondo</p><p class="small" style="text-align:center;">Eli Lilly, Novo Nordisk, Sanofi</p></div>
+<div class="col" style="flex:1.3;">
+<h3 style="color:#B9501C;">Ci sono barriere all’entrata? Quali?</h3>
+<div class="item"><div class="num">1</div><p><b>Istituzionali:</b> brevetti su analoghi e dispositivi, autorizzazioni sanitarie</p></div>
+<div class="item"><div class="num">2</div><p><b>Tecnologiche:</b> produzione biotecnologica complessa</p></div>
+<div class="item"><div class="num">3</div><p><b>Economiche:</b> impianti costosi, economie di scala</p></div>
+<div class="item"><div class="num">4</div><p><b>Domanda:</b> fiducia di medici e pazienti</p></div>
+</div>
+</div>
+<p class="source">Fonte: IQVIA Institute, Understanding Insulin Market Dynamics in Low and Middle Income Countries (2021)</p>
+
+<div class="ris" data-src="../nuvola/lavagna.html?a=insulina&embed=1&giusta=1"><iframe title="Risultati in diretta"></iframe></div><button class="risbtn" type="button">Risultati in diretta ▸</button></section>
+<section id="caso-farmaci" class="foot t-bar" data-n="21" data-note="Risposta: prima della scadenza l’impresa è in una posizione di monopolio su quel principio attivo (temporaneo, garantito dal brevetto); dopo entrano più produttori e il mercato diventa concorrenziale. Secondo la Regione Toscana, in molti casi con l’arrivo del generico il costo del medicinale è sceso di oltre il 70%. Il brevetto è una barriera voluta dal legislatore: serve a ripagare gli investimenti in ricerca. Per i farmaci biologici, come l’insulina, alla scadenza entrano i biosimilari.">
+<p class="wm" aria-hidden="true">1</p>
+<p class="eyebrow">CASO · BARRIERE ISTITUZIONALI ED ECONOMICHE</p>
+<h2>Farmaci: il brevetto chiude il mercato, la scadenza lo apre</h2>
+<div class="row" style="align-items:stretch;gap:48px;">
+<div class="card ink" style="flex:0.8;"><p class="big" style="color:#F2A66E;font-size:110px;">985</p><p style="color:#F7F8F5;"><b>milioni di dollari</b></p><p class="small">costo mediano per portare un nuovo farmaco sul mercato (farmaci approvati 2009–2018)</p></div>
+<div class="col" style="flex:1.4;gap:28px;">
+<div class="item"><div class="num">1</div><p><b>Brevetto:</b> per 20 anni solo chi l’ha inventato può produrre quel farmaco</p></div>
+<div class="item"><div class="num">2</div><p><b>Certificato protettivo complementare:</b> l’esclusiva può durare fino a 5 anni in più</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">3</div><p><b>Scadenza:</b> entrano gli equivalenti (generici), che per legge costano almeno il 20% in meno</p></div>
+<p class="small" style="margin-top:8px;"><b style="color:#B9501C;">Domanda:</b> che forma di mercato c’è prima della scadenza del brevetto? E dopo?</p>
+</div>
+</div>
+<p class="source">Fonti: Wouters e altri, JAMA 2020; AIFA, Medicinali equivalenti; Regione Emilia-Romagna, Farmaci equivalenti (2015)</p>
+
+</section>
+<section id="caso-parmigiano" class="foot t-bar" data-n="22" data-note="Barriera istituzionale (la denominazione di origine protetta e il disciplinare) che è anche geografica: la zona è delimitata per legge. Secondo i dati del Consorzio riportati da Italpress nel 2024, i caseifici consorziati erano 292. La domanda si vota più avanti, dopo le forme di mercato (slide «Tocca a voi: il Parmigiano»). Risposta: dentro la zona ci sono molti produttori, con un prodotto che si differenzia per caseificio, stagionatura, montagna: concorrenza tra molti, vicina alla concorrenza monopolistica poco concentrata, ma chiusa verso l’esterno. Confronto possibile con il Grana Padano, che ha una zona di produzione molto più ampia.">
+<p class="wm" aria-hidden="true">1</p>
+<p class="eyebrow">CASO · BARRIERE ISTITUZIONALI E GEOGRAFICHE</p>
+<h2>Parmigiano Reggiano DOP: chi può produrlo?</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card"><p class="k">SOLO NELLA ZONA D’ORIGINE</p><p class="small">Province di Parma, Reggio Emilia, Modena, Mantova a destra del Po e Bologna a sinistra del Reno</p></div>
+<div class="card"><p class="k">SOLO CON LE REGOLE DEL DISCIPLINARE</p><p class="small">Latte crudo, sale e caglio, nessun additivo. Ogni forma è esaminata dagli esperti del Consorzio</p></div>
+<div class="card ink"><p class="k" style="color:#F2A66E;">DENTRO LA ZONA</p><p class="small" style="color:#CFE3DD;">Circa 300 caseifici, molti piccoli e di montagna. Fuori dalla zona nessuno può chiamare così il suo formaggio</p></div>
+</div>
+<p class="note"><b>Domanda per dopo:</b> la barriera protegge i caseifici della zona dai concorrenti esterni. E tra i caseifici dentro la zona, che forma di mercato c’è? Lo votiamo quando avremo visto le forme di mercato.</p>
+<p class="source">Fonti: Disciplinare di produzione della DOP Parmigiano Reggiano; Consorzio del Parmigiano Reggiano, linee guida 2025; Italpress (2024)</p>
+
+</section>
+<section id="caso-terna" class="foot t-bar" data-n="23" data-note="Esempio di monopolio naturale: con costi fissi così alti, un solo operatore produce al costo medio più basso (economie di scala, che vediamo subito dopo). Proprio perché è un monopolio, è regolato da un’autorità pubblica. Collegamento con l’esempio guida: la produzione di energia elettrica è diventata molto più concorrenziale, la rete di trasmissione è rimasta un monopolio.">
+<p class="wm" aria-hidden="true">1</p>
+<p class="eyebrow">CASO · MONOPOLIO NATURALE</p>
+<h2>La rete elettrica: perché nessuno ne costruisce una seconda?</h2>
+<div class="row" style="align-items:stretch;gap:48px;">
+<div class="card ink" style="flex:0.8;"><p class="big" style="color:#F2A66E;font-size:110px;">75.236</p><p style="color:#F7F8F5;"><b>km di linee</b></p><p class="small">in alta e altissima tensione gestite da Terna a fine 2024</p></div>
+<div class="col" style="flex:1.4;gap:28px;">
+<div class="item"><div class="num">1</div><p><b>Un solo proprietario:</b> Terna possiede la Rete di trasmissione nazionale ed è concessionaria del servizio</p></div>
+<div class="item"><div class="num">2</div><p><b>Costi fissi enormi:</b> una seconda rete costerebbe moltissimo e non servirebbe a nessuno</p></div>
+<div class="item"><div class="num">3</div><p><b>Per questo è regolata:</b> le tariffe non le decide Terna ma l’autorità pubblica (ARERA)</p></div>
+<p class="small" style="margin-top:8px;"><b style="color:#B9501C;">Collegamento:</b> a produrre elettricità oggi sono in tantissimi, a trasportarla in alta tensione uno solo.</p>
+</div>
+</div>
+<p class="source">Fonti: Il Sole 24 Ore, scheda società Terna; Terna, Piano di sviluppo 2025</p>
+
+</section>
+<section id="scala" class="t-prezzo" data-n="24" data-note="Quattro clic, uno per barra e poi il messaggio. Fare il conto ad alta voce. 1.000 dosi: costo totale 100.000 + 5.000 = 105.000 €, quindi 105 € a dose. 10.000 dosi: 100.000 + 50.000 = 150.000 €, quindi 15 € a dose. 100.000 dosi: 100.000 + 500.000 = 600.000 €, quindi 6 € a dose. Il costo variabile per dose resta sempre 5 € (parte arancione); quello che si riduce è la quota di costo fisso che pesa su ogni dose (parte verde: 100 €, 10 €, 1 €). Prima del secondo e del terzo clic chiedere alla classe: quanto costerà ogni dose? I costi fissi sono stati spiegati dalla prof.ssa Pesaro nella lezione precedente.">
+<p class="wm" aria-hidden="true">2</p>
+<p class="eyebrow">2 · CONTROLLO SUL PREZZO · ECONOMIE DI SCALA</p>
+<h2>Più produco, meno mi costa ogni unità</h2>
+<div class="row" style="align-items:stretch;gap:56px;margin-top:40px;">
+<div class="col" style="flex:0 0 640px;gap:20px;">
+<p class="small">Un laboratorio produce dosi di vaccino.</p>
+<div class="card" style="flex:none;padding:28px 32px;flex-direction:row;gap:20px;align-items:center;"><div style="width:32px;height:32px;border-radius:8px;background:#1F7A6E;flex-shrink:0;"></div><p class="small"><b>Costo fisso: 100.000 €</b><br>macchinari, laboratorio. Non cambia con le dosi</p></div>
+<div class="card" style="flex:none;padding:28px 32px;flex-direction:row;gap:20px;align-items:center;"><div style="width:32px;height:32px;border-radius:8px;background:#E8A06B;flex-shrink:0;"></div><p class="small"><b>Costo variabile: 5 € a dose</b><br>materiali, energia</p></div>
+<div class="card ink" style="flex:none;padding:28px 32px;"><p class="k" style="color:#F2A66E;">COSTO MEDIO</p><p style="color:#F7F8F5;font-size:32px;">Costi totali ÷ dosi prodotte</p></div>
+</div>
+<div class="col" style="flex:1;gap:16px;">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#B9501C;">QUANTO COSTA OGNI DOSE?</p>
+<div style="flex:1;display:flex;justify-content:space-around;align-items:flex-end;border-bottom:3px solid #12302C;padding-bottom:0;">
+<div class="col fragment" data-fragment-index="1" style="gap:10px;align-items:center;width:200px;">
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;font-weight:700;color:#12302C;">105 €</p>
+<div style="width:150px;height:400px;background:#1F7A6E;border-radius:10px 10px 0 0;"></div>
+<div style="width:150px;height:20px;background:#E8A06B;margin-top:-10px;"></div>
+<p style="font-size:26px;font-weight:600;color:#12302C;">1.000 dosi</p>
+</div>
+<div class="col fragment" data-fragment-index="2" style="gap:10px;align-items:center;width:200px;">
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;font-weight:700;color:#12302C;">15 €</p>
+<div style="width:150px;height:40px;background:#1F7A6E;border-radius:10px 10px 0 0;"></div>
+<div style="width:150px;height:20px;background:#E8A06B;margin-top:-10px;"></div>
+<p style="font-size:26px;font-weight:600;color:#12302C;">10.000 dosi</p>
+</div>
+<div class="col fragment" data-fragment-index="3" style="gap:10px;align-items:center;width:200px;">
+<p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:40px;font-weight:700;color:#12302C;">6 €</p>
+<div style="width:150px;height:6px;background:#1F7A6E;border-radius:10px 10px 0 0;"></div>
+<div style="width:150px;height:20px;background:#E8A06B;margin-top:-10px;"></div>
+<p style="font-size:26px;font-weight:600;color:#12302C;">100.000 dosi</p>
+</div>
+</div>
+<p class="note fragment" data-fragment-index="4" style="margin-top:12px;">Il costo fisso si <b>spalma</b> su più dosi: questa è l’economia di scala.</p>
+</div>
+</div>
+<p class="source" style="bottom:40px;">Numeri inventati per l’esempio</p>
+
+</section>
+<section id="curva" class="t-prezzo" data-n="25" data-note="Curva illustrativa, non dati reali. Due clic. Primo clic: perché il costo medio scende (economie di scala): costo fisso spalmato su più unità, specializzazione del lavoro, impianti usati al meglio. Secondo clic: perché oltre la dimensione ottimale risale (diseconomie di scala): il costo medio aumenta più che proporzionalmente perché l’impresa diventa difficile da gestire, i fattori produttivi si fanno scarsi e più cari, bisogna costruire nuovi impianti. La prof.ssa Pesaro ritiene troppo specifica la parte sulle tre fonti delle economie di scala: basta citarle a voce.">
+<p class="wm" aria-hidden="true">2</p>
+<p class="eyebrow">2 · CONTROLLO SUL PREZZO · ECONOMIE DI SCALA</p>
+<h2>Ma solo fino a una certa dimensione: poi il costo medio risale</h2>
+<div class="row" style="align-items:center;gap:48px;margin-top:40px;">
+<div style="position:relative;width:940px;height:600px;flex-shrink:0;">
+<svg aria-label="Curva del costo medio a forma di U: scende fino alla dimensione ottimale, poi risale" width="940" height="560" viewBox="0 0 940 560" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:40px;"><line x1="40" y1="0" x2="40" y2="500" stroke="#12302C" stroke-width="3"/><line x1="40" y1="500" x2="920" y2="500" stroke="#12302C" stroke-width="3"/><path d="M80 40 C 240 360, 420 410, 500 410 C 620 410, 780 340, 900 100" fill="none" stroke="#1F7A6E" stroke-width="8" stroke-linecap="round"/><circle cx="500" cy="410" r="14" fill="#B9501C"/><line x1="500" y1="424" x2="500" y2="500" stroke="#B9501C" stroke-width="3" stroke-dasharray="8 8"/></svg>
+<p style="position:absolute;left:56px;top:0;width:340px;font-size:24px;font-weight:600;color:#12302C;">Costo medio (€ a dose)</p>
+<p style="position:absolute;left:600px;top:556px;width:340px;font-size:24px;font-weight:600;color:#12302C;">Dosi prodotte →</p>
+<p style="position:absolute;left:120px;top:470px;width:300px;font-size:28px;color:#1F7A6E;"><b>Economie di scala</b></p>
+<p style="position:absolute;left:590px;top:470px;width:350px;font-size:28px;color:#1F7A6E;"><b>Diseconomie di scala</b></p>
+<p style="position:absolute;left:400px;top:360px;width:210px;font-size:26px;color:#B9501C;text-align:center;"><b>Dimensione ottimale</b></p>
+</div>
+<div class="col" style="flex:1;gap:24px;">
+<div class="card fragment" data-fragment-index="1" style="flex:none;padding:28px 32px;"><p class="k">PERCHÉ SCENDE</p><p class="small">Il costo fisso si spalma, il lavoro si specializza, gli impianti sono usati al meglio.</p></div>
+<div class="card ink fragment" data-fragment-index="2" style="flex:none;padding:28px 32px;"><p class="k" style="color:#F2A66E;">PERCHÉ POI RISALE</p><p class="small" style="color:#CFE3DD;">Un’impresa enorme è difficile da organizzare e coordinare, le risorse diventano più scarse e care, servono nuovi impianti.</p></div>
+</div>
+</div>
+
+</section>
+<section id="scala-barriera" class="t-prezzo" data-n="26" data-note="Stessi numeri dell’esempio del laboratorio. Chiedere prima del primo clic: se il prezzo di mercato è 10 € a dose, che cosa succede alle due imprese? Primo clic: l’impresa grande guadagna 10 − 6 = 4 € a dose; la nuova impresa, che parte piccola, perde 105 − 10 = 95 € a dose. Per questo le economie di scala sono una barriera all’entrata (tecnologica ed economica). Collegamento con l’insulina: pochi grandi produttori. Secondo clic: il monopolio naturale, già visto con la rete elettrica di Terna.">
+<p class="wm" aria-hidden="true">2</p>
+<p class="eyebrow">2 · ECONOMIE DI SCALA E BARRIERE</p>
+<h2>Perché le economie di scala tengono fuori chi vuole entrare</h2>
+<div class="row" style="align-items:stretch;gap:36px;margin-top:48px;">
+<div class="card" style="align-items:center;text-align:center;"><p class="k">IMPRESA GIÀ NEL MERCATO</p><p class="small">100.000 dosi</p><p class="big" style="font-size:120px;">6 €</p><p class="small">a dose</p></div>
+<div class="card" style="flex:0.8;align-items:center;justify-content:center;text-align:center;background:#12302C;"><p class="k" style="color:#F2A66E;">PREZZO DI MERCATO</p><p class="big" style="font-size:120px;color:#F7F8F5;">10 €</p></div>
+<div class="card" style="align-items:center;text-align:center;"><p class="k">NUOVA IMPRESA</p><p class="small">1.000 dosi</p><p class="big" style="font-size:120px;color:#B9501C;">105 €</p><p class="small">a dose</p></div>
+</div>
+<div class="row" style="margin-top:28px;gap:36px;">
+<p class="note fragment" data-fragment-index="1" style="flex:1;margin-top:0;"><b>Chi è già dentro</b> guadagna 4 € a dose. <b>Chi entra</b> ne perde 95: non può competere finché non diventa grande.</p>
+<p class="note fragment" data-fragment-index="2" style="flex:1;margin-top:0;background:#E6EFEA;color:#12302C;"><b>Caso estremo, il monopolio naturale:</b> con costi fissi enormi, come la rete elettrica, conviene che produca una sola impresa.</p>
+</div>
+<p class="source" style="bottom:40px;">Numeri inventati per l’esempio, gli stessi della slide sulle economie di scala</p>
+
+</section>
+<section id="prodotto" class="t-prod" data-n="27" data-note="Richiamo alla piramide di Maslow suggerito dalla prof.ssa Pesaro. Collegare la domanda rigida all’energia (esempio della prof.ssa) e all’insulina.">
+<p class="wm" aria-hidden="true">3</p>
+<p class="eyebrow">3 · NATURA DEL PRODOTTO</p>
+<h2>Il mercato funziona anche in base a che cosa si scambia</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card" style="flex:1;"><h3>Quanto è necessario?</h3><p>Pensate alla piramide dei bisogni di Maslow</p><div class="col" style="gap:12px;margin-top:8px;"><p class="pill" style="align-self:flex-start;">Beni e servizi essenziali</p><p class="pill" style="align-self:flex-start;background:#1F7A6E;">Beni e servizi normali</p><p class="pill" style="align-self:flex-start;background:#B9501C;">Beni accessori o di lusso</p></div></div>
+<div class="card" style="flex:1;"><h3>Come si usa?</h3><p>Beni e servizi <b>finali</b>, per chi consuma</p><p>Beni e servizi <b>intermedi</b>, per altre imprese</p><p><b>Materie prime</b></p></div>
+<div class="card ink" style="flex:0.9;"><h3>Domanda rigida</h3><p>Per i beni essenziali, come l’energia o l’insulina, la quantità domandata cambia poco anche se il prezzo sale.</p></div>
+</div>
+
+</section>
+<section id="forme-intro" class="dark" data-n="28" data-note="Questi sei elementi riassumono tutto quello che abbiamo visto finora. Su questa base si costruiscono le quattro forme classiche.">
+<p class="eyebrow">LE FORME DI MERCATO</p>
+<h2>Sei elementi per riconoscere una forma di mercato</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin-top:56px;">
+<div class="item"><div class="num" style="background:#B9501C;">1</div><p style="color:#CFE3DD;"><b style="color:#F7F8F5;">Quanti</b> soggetti di domanda e di offerta: moltissimi, molti, pochi, uno</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">2</div><p style="color:#CFE3DD;"><b style="color:#F7F8F5;">Dimensione</b> delle imprese: quanto può offrire ciascuna</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">3</div><p style="color:#CFE3DD;"><b style="color:#F7F8F5;">Informazione:</b> si conoscono subito e bene le condizioni di mercato?</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">4</div><p style="color:#CFE3DD;"><b style="color:#F7F8F5;">Differenziazione:</b> i prodotti sono uguali o diversi?</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">5</div><p style="color:#CFE3DD;"><b style="color:#F7F8F5;">Barriere all’entrata</b> e stato dell’innovazione tecnologica</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">6</div><p style="color:#CFE3DD;"><b style="color:#F7F8F5;">Prezzo:</b> l’impresa lo decide (price maker) o lo subisce (price taker)?</p></div>
+</div>
+
+</section>
+<section id="conc-perfetta" data-n="29" data-note="Slide sugli esempi reali della concorrenza perfetta, uno dei due casi limite. La Borsa è l’esempio classico dei manuali: titolo identico, moltissimi operatori, informazione immediata, nessuno fa il prezzo. Il mercato contadino è vicino al modello ma non perfetto (i produttori si fanno conoscere, il bio costa di più). Il riquadro grigio è per una foto: inserirla dall’editor (Aggiungi immagine), per esempio un mercato contadino.">
+<p class="eyebrow">LE FORME DI MERCATO · 1 DI 4</p>
+<h2>Concorrenza perfetta: nessuno decide il prezzo</h2>
+<div class="row" style="align-items:stretch;gap:40px;margin-top:40px;">
+<div class="col" style="flex:0 0 760px;gap:24px;">
+<div class="card" style="flex:none;padding:32px 40px;gap:10px;"><p class="k">COME FUNZIONA</p><ul style="font-size:28px;line-height:1.4;"><li>Moltissimi compratori e venditori</li><li>Prodotto identico</li><li>Entrata e uscita libere</li><li>Informazione perfetta</li><li>Tutti sono price taker</li></ul><p style="font-size:28px;color:#1F7A6E;"><b>Massimo vantaggio per i consumatori</b></p></div>
+<img class="vuota" alt="Foto da inserire: un mercato contadino o la Borsa" style="width:760px;height:220px;border-radius:20px;object-fit:cover;background:#D5DDD9;">
+</div>
+<div class="col" style="flex:1;gap:22px;">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#B9501C;">ESEMPI REALI, VICINI AL MODELLO</p>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">La Borsa:</b> le azioni di una grande società sono tutte uguali, ci sono milioni di compratori e venditori, il prezzo lo vedono tutti e nessuno da solo lo decide.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">Il mercato contadino:</b> tanti piccoli produttori di frutta e verdura di stagione, banchi uno accanto all’altro, prezzi esposti.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">Le materie prime agricole:</b> il grano comune scambiato all’ingrosso, finché non diventa “bio”, “di marca” o “regionale”.</p></div>
+<p class="note" style="margin-top:0;">Nella realtà è quasi solo un caso teorico: anche il grano oggi si differenzia.</p>
+</div>
+</div>
+
+</section>
+<section id="monopolio" data-n="30" data-note="Esempi di monopolio: le reti sono monopoli naturali (costi fissi enormi, non conviene duplicarle) e proprio per questo sono regolate da un’autorità pubblica. Il farmaco brevettato è un monopolio temporaneo, voluto dalla legge per ripagare la ricerca. Notare la differenza tra la rete (monopolio) e chi la usa: nell’elettricità i produttori sono tantissimi, nei treni le imprese ferroviarie sono più di una. Il riquadro grigio è per una foto da inserire dall’editor.">
+<p class="eyebrow">LE FORME DI MERCATO · 2 DI 4</p>
+<h2>Monopolio: una sola impresa decide il prezzo</h2>
+<div class="row" style="align-items:stretch;gap:40px;margin-top:40px;">
+<div class="col" style="flex:0 0 760px;gap:24px;">
+<div class="card ink" style="flex:none;padding:32px 40px;gap:10px;"><p class="k" style="color:#F2A66E;">COME FUNZIONA</p><ul style="font-size:28px;line-height:1.4;color:#CFE3DD;"><li>Molti compratori, un solo venditore</li><li>Prodotto senza sostituti vicini</li><li>Barriere all’entrata molto alte</li><li>Informazione non perfetta</li><li>L’impresa è price maker</li></ul><p style="font-size:28px;color:#F2A66E;"><b>Massimo svantaggio per i consumatori</b></p></div>
+<img class="vuota" alt="Foto da inserire: un traliccio dell’alta tensione" style="width:760px;height:220px;border-radius:20px;object-fit:cover;background:#D5DDD9;">
+</div>
+<div class="col" style="flex:1;gap:22px;">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#B9501C;">ESEMPI REALI</p>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">La rete elettrica ad alta tensione:</b> è una sola, gestita da Terna. Le tariffe le fissa un’autorità pubblica, ARERA.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">La rete ferroviaria:</b> binari e stazioni sono gestiti da un solo soggetto, RFI; i treni che ci corrono sopra invece sono di più imprese.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">L’acqua del rubinetto:</b> in ogni territorio c’è un solo gestore del servizio idrico.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">Un farmaco coperto da brevetto:</b> per 20 anni lo produce solo chi lo ha inventato.</p></div>
+<p class="note" style="margin-top:0;">Quasi sempre il monopolio è regolato, oppure dura solo finché dura il brevetto.</p>
+</div>
+</div>
+
+</section>
+<section id="conc-mon" class="alt" data-n="31" data-note="Esempi della prof.ssa Pesaro: moda, alimentare, agricoltura, giochi. La domanda sull’acqua minerale porta alla differenziazione percepita: marchio, pubblicità, origine, frizzante o naturale. I marchi citati sono solo esempi di prodotti noti, non dati di mercato. Il riquadro grigio è per una foto da inserire dall’editor.">
+<p class="eyebrow">LE FORME DI MERCATO · 3 DI 4</p>
+<h2>Concorrenza monopolistica: il marchio conta</h2>
+<div class="row" style="align-items:stretch;gap:40px;margin-top:40px;">
+<div class="col" style="flex:0 0 760px;gap:24px;">
+<div class="card" style="flex:none;padding:32px 40px;gap:10px;"><p class="k">COME FUNZIONA</p><ul style="font-size:28px;line-height:1.4;"><li>Molti compratori e venditori</li><li>Prodotto simile ma <b>percepito come diverso</b></li><li>Si entra liberamente, ma conta farsi conoscere</li><li>Un po’ di margine sul prezzo</li><li>Informazione non perfetta</li></ul><p style="font-size:28px;color:#1F7A6E;"><b>Per i consumatori: dipende da quanto sono informati</b></p></div>
+<img class="vuota" alt="Foto da inserire: uno scaffale di acque minerali" style="width:760px;height:220px;border-radius:20px;object-fit:cover;background:#D5DDD9;">
+</div>
+<div class="col" style="flex:1;gap:22px;">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#B9501C;">ESEMPI REALI</p>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">L’acqua minerale:</b> Sanpellegrino, Levissima, San Benedetto, Ferrarelle e molte altre. È tutta acqua, ma ogni marca ha il suo prezzo.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">Ristoranti e pizzerie di una città:</b> tanti locali, ognuno con il suo stile e i suoi clienti affezionati.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">Abbigliamento:</b> una maglietta bianca può costare 5 o 50 euro a seconda del marchio.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">Agricoltura di qualità:</b> prodotti bio, a km 0, DOP: la differenziazione arriva anche nei campi.</p></div>
+<p class="note" style="margin-top:0;"><b>Domanda:</b> perché un’acqua costa più di un’altra, se l’acqua è acqua?</p>
+</div>
+</div>
+
+</section>
+<section id="oligopolio" class="alt" data-n="32" data-note="Esempio con dati reali: secondo l’Osservatorio AGCOM 1/2026 (dati di dicembre 2025, SIM dei clienti privati) WindTre ha il 24,0%, Fastweb + Vodafone il 23,2%, TIM il 20,1%, Iliad il 18,5%: le prime quattro hanno circa l’86% del mercato. Sono i quattro operatori con una rete propria; gli altri (PosteMobile, CoopVoce, Lyca…) usano le reti di questi. Collegamento con il CR4 che vediamo più avanti. Fastweb e Vodafone si sono fuse e oggi sono un unico gruppo. Non introdurre la definizione di «oligopolio differenziato». Il riquadro grigio è per una foto da inserire dall’editor. Fonte dei dati: AGCOM, Osservatorio sulle Comunicazioni n. 1/2026, come riportato da Selectra.">
+<p class="eyebrow">LE FORME DI MERCATO · 4 DI 4</p>
+<h2>Oligopolio: poche imprese che si guardano</h2>
+<div class="row" style="align-items:stretch;gap:40px;margin-top:40px;">
+<div class="col" style="flex:0 0 760px;gap:24px;">
+<div class="card" style="flex:none;padding:32px 40px;gap:10px;"><p class="k">COME FUNZIONA</p><ul style="font-size:28px;line-height:1.4;"><li>Molti compratori, <b>poche imprese</b></li><li>Prodotto omogeneo</li><li>Barriere all’entrata elevate</li><li>Forti asimmetrie informative</li><li>Price maker, ma guardando le altre</li></ul><p style="font-size:28px;color:#1F7A6E;"><b>Per i consumatori: svantaggio se le imprese si accordano</b></p></div>
+<img class="vuota" alt="Foto da inserire: un’antenna per la telefonia mobile" style="width:760px;height:220px;border-radius:20px;object-fit:cover;background:#D5DDD9;">
+</div>
+<div class="col" style="flex:1;gap:22px;">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#B9501C;">ESEMPIO REALE: LA TELEFONIA MOBILE IN ITALIA</p>
+<div class="card" style="flex:none;padding:28px 32px;gap:14px;"><div style="display:flex;align-items:center;gap:16px;"><p style="font-size:26px;width:230px;flex-shrink:0;color:#12302C;"><b>WindTre</b></p><div style="width:383px;height:36px;background:#1F7A6E;border-radius:8px;"></div><p style="font-size:26px;color:#12302C;">24,0%</p></div>
+<div style="display:flex;align-items:center;gap:16px;"><p style="font-size:26px;width:230px;flex-shrink:0;color:#12302C;"><b>Fastweb + Vodafone</b></p><div style="width:370px;height:36px;background:#1F7A6E;border-radius:8px;"></div><p style="font-size:26px;color:#12302C;">23,2%</p></div>
+<div style="display:flex;align-items:center;gap:16px;"><p style="font-size:26px;width:230px;flex-shrink:0;color:#12302C;"><b>TIM</b></p><div style="width:321px;height:36px;background:#1F7A6E;border-radius:8px;"></div><p style="font-size:26px;color:#12302C;">20,1%</p></div>
+<div style="display:flex;align-items:center;gap:16px;"><p style="font-size:26px;width:230px;flex-shrink:0;color:#12302C;"><b>Iliad</b></p><div style="width:295px;height:36px;background:#1F7A6E;border-radius:8px;"></div><p style="font-size:26px;color:#12302C;">18,5%</p></div>
+<p style="font-size:28px;color:#B9501C;"><b>CR4 ≈ 86%</b> · quote delle SIM dei clienti privati, dicembre 2025</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">Aerei di linea:</b> nel mondo due grandi costruttori, Airbus e Boeing.</p></div>
+<div class="item"><div style="width:14px;height:14px;border-radius:7px;background:#B9501C;flex-shrink:0;margin-top:16px;"></div><p style="font-size:28px;line-height:1.35;"><b style="color:#12302C;">Sementi e insulina:</b> pochi grandi gruppi, li abbiamo già visti.</p></div>
+
+</div>
+</div>
+<p class="source">Fonte: AGCOM, Osservatorio sulle Comunicazioni n. 1/2026, SIM dei clienti privati a dicembre 2025</p>
+
+</section>
+<section id="sintesi" data-n="33" data-note="Tabella da far fotografare: riassume le quattro forme. Utile anche per l’elaborato.">
+<p class="eyebrow">IN SINTESI</p>
+<h2>Le quattro forme a confronto</h2>
+<table style="font-size:30px;margin-top:40px;">
+<tr class="head"><th style="width:19%;"> </th><th style="width:20%;">Concorrenza perfetta</th><th style="width:22%;">Concorrenza monopolistica</th><th style="width:20%;">Oligopolio</th><th style="width:19%;">Monopolio</th></tr>
+<tr><td>Imprese</td><td>Molte</td><td>Molte</td><td>Poche</td><td>Una</td></tr>
+<tr class="band"><td>Prodotto</td><td>Omogeneo</td><td>Percepito come diverso</td><td>Omogeneo</td><td>Ben individuato</td></tr>
+<tr><td>Barriere</td><td>Assenti</td><td>Basse, conta la notorietà</td><td>Elevate</td><td>Molto elevate</td></tr>
+<tr class="band"><td>Prezzo</td><td>Price taker</td><td>Margine da differenziazione</td><td>Price maker, guardando le altre</td><td>Price maker</td></tr>
+<tr><td>Informazione</td><td>Perfetta</td><td>Imperfetta</td><td>Forti asimmetrie</td><td>Imperfetta</td></tr>
+<tr class="band"><td>Consumatori</td><td>Massimo vantaggio</td><td>Dipende dall’informazione</td><td>Svantaggio se si accordano</td><td>Massimo svantaggio</td></tr>
+</table>
+
+</section>
+<section id="teoria" class="dark" data-n="34" data-note="Messaggio centrale della prof.ssa Pesaro: la teoria di base si evolve con l’economia, anche con la sostenibilità. Le quattro forme restano il riferimento dei manuali, ma nella realtà prevalgono concorrenza monopolistica e oligopolio, più o meno concentrati.">
+<p class="eyebrow">MA NELLA REALTÀ…</p>
+<h2 style="max-width:1560px;">Concorrenza perfetta e monopolio sono quasi solo casi teorici</h2>
+<div class="row" style="margin-top:72px;">
+<div class="card ink" style="border:3px solid #2E5A53;"><h3>Il grano</h3><p>Era l’esempio classico di concorrenza perfetta. Oggi è differenziato: marchi, biologico, produzioni regionali.</p></div>
+<div class="card ink" style="border:3px solid #2E5A53;"><h3>I servizi postali</h3><p>Non più un monopolio: tanti operatori per pacchi e spedizioni.</p></div>
+<div class="card ink" style="border:3px solid #2E5A53;"><h3>E allora?</h3><p>Per i mercati reali serve un altro strumento: il <b style="color:#F2A66E;">grado di concentrazione</b>.</p></div>
+</div>
+
+</section>
+<section id="cr4" class="foot" data-n="35" data-note="Nel grafico: in grigio tutte le altre imprese, in verde le prime 4, dalla più grande (la più scura) alla quarta. Questa è la parte che la prof.ssa Pesaro voleva aggiungere. Non è la forma «da manuale» a fare la differenza, ma quanta produzione sta nelle mani delle imprese principali. Esempio della prof.ssa: l’acqua minerale è una concorrenza monopolistica classica, ma pochi gruppi coprono gran parte del mercato. Se qualcuno chiede: esiste anche l’indice di Herfindahl-Hirschman (somma dei quadrati delle quote), ma per questo corso basta il CR4.">
+<p class="eyebrow">IL GRADO DI CONCENTRAZIONE</p>
+<h2>Quanto pesano le imprese più grandi?</h2>
+<div class="row" style="align-items:stretch;gap:64px;">
+<div class="col" style="flex:1;">
+<div class="card ink"><h3>Indice CR4</h3><p>La somma delle quote di mercato delle prime 4 imprese del settore</p></div>
+<p class="small"><b>Soglia indicativa:</b> sopra il 40% il mercato comincia a perdere il suo carattere concorrenziale.</p>
+<p class="small"><b>Stessa forma, concentrazione diversa:</b> due mercati in concorrenza monopolistica possono avere un CR4 del 20% o del 70%.</p>
+</div>
+<div style="flex:1;display:flex;gap:48px;align-items:flex-end;justify-content:center;">
+<div class="col" style="gap:0;width:240px;align-items:stretch;">
+<p style="text-align:center;font-size:26px;margin-bottom:12px;"><b>CR4 = 23%</b></p>
+<div style="height:385px;background:#D5DDD9;"></div>
+<div style="height:40px;background:#7CC6C2;"></div><div style="height:30px;background:#2FA09B;"></div><div style="height:25px;background:#00706D;"></div><div style="height:20px;background:#12302C;"></div>
+<p style="text-align:center;font-size:26px;margin-top:12px;">Mercato A</p>
+</div>
+<div class="col" style="gap:0;width:240px;align-items:stretch;">
+<p style="text-align:center;font-size:26px;margin-bottom:12px;"><b>CR4 = 70%</b></p>
+<div style="height:150px;background:#D5DDD9;"></div>
+<div style="height:40px;background:#7CC6C2;"></div><div style="height:60px;background:#2FA09B;"></div><div style="height:100px;background:#00706D;"></div><div style="height:150px;background:#12302C;"></div>
+<p style="text-align:center;font-size:26px;margin-top:12px;">Mercato B</p>
+</div>
+</div>
+</div>
+<p class="source">Quote ipotetiche, a scopo didattico. In grigio le altre imprese, in verde le prime 4</p>
+
+</section>
+<section id="sementi" class="alt foot" data-n="36" data-note="Secondo l’OECD la quota delle prime 4 imprese a livello mondiale è passata dal 21% del 1994 al 54% del 2009. Il Dipartimento dell’Agricoltura USA collega la concentrazione all’espansione della tutela della proprietà intellettuale sulle sementi. CR4 al 56%: sopra la soglia del 40%. Spunto sulla sostenibilità: in Italia ci sono reti di agricoltori che conservano e scambiano semi liberi da brevetti.">
+<p class="eyebrow">UN CASO DI FORTE CONCENTRAZIONE</p>
+<h2>Il mercato mondiale delle sementi</h2>
+<div class="row" style="align-items:stretch;">
+<div class="col" style="flex:0.8;">
+<div class="card ink"><p class="big" style="color:#F2A66E;font-size:104px;">56%</p><p>del mercato mondiale delle sementi commerciali</p></div>
+<div class="card teal"><p class="big" style="color:#FFFFFF;font-size:104px;">61%</p><p>del mercato mondiale dei pesticidi</p></div>
+</div>
+<div class="col" style="flex:1.2;">
+<p class="small"><b>Le 4 imprese:</b> Bayer, Corteva, Syngenta, BASF</p>
+<div class="item"><div class="num">1</div><p class="small">Prima del 2015 i grandi gruppi erano 6</p></div>
+<div class="item"><div class="num">2</div><p class="small">Fusioni: Dow e DuPont formano Corteva, ChemChina acquista Syngenta, Bayer acquista Monsanto</p></div>
+<div class="item"><div class="num">3</div><p class="small">L’antitrust obbliga Bayer a cedere attività, che vanno a BASF</p></div>
+<div class="card" style="padding:28px 32px;"><p class="small"><b style="color:#B9501C;">Ci sono barriere all’entrata?</b> Brevetti su varietà e biotecnologie, enormi investimenti in ricerca, economie di scala.</p></div>
+</div>
+</div>
+<p class="source">Fonti: Fortune, 25 agosto 2026; OECD, Concentration in Seed Markets (2018); USDA Economic Research Service (2023)</p>
+
+</section>
+<section id="spettro" data-n="37" data-note="È il ragionamento della prof.ssa Pesaro. Energia: da oligopolio vero e proprio a concorrenza monopolistica concentrata, perché con il fotovoltaico sono cresciuti moltissimo i piccoli produttori ma la quota principale resta a poche imprese. Acqua minerale: concorrenza monopolistica classica ma molto concentrata. Le quattro forme restano il riferimento teorico; per i mercati reali parliamo di oligopolio o concorrenza monopolistica più o meno concentrati.">
+<p class="eyebrow">OLTRE LE QUATTRO CASELLE</p>
+<h2>Oligopolio o concorrenza monopolistica? Conta la concentrazione</h2>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:40px;background:#E6EFEA;border-radius:999px;padding:12px 40px;"><p style="font-size:26px;font-style:italic;color:#12302C;">meno concentrato</p><p style="font-size:26px;font-style:italic;color:#12302C;">più concentrato →</p></div>
+<div class="row" style="gap:20px;margin-top:28px;align-items:stretch;"><div class="col" style="flex:1;gap:16px;"><div style="background:#8A9893;border-radius:16px;padding:28px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:center;"><p style="font-size:28px;font-weight:600;color:#F7F8F5;text-align:center;line-height:1.25;">Concorrenza perfetta</p><p style="font-size:24px;color:#F7F8F5;font-style:italic;">caso teorico</p></div><div class="card" style="padding:24px;"><p class="small">Oggi rara anche nelle materie prime</p></div></div><div class="col" style="flex:1;gap:16px;"><div style="background:#2FA09B;border-radius:16px;padding:28px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:center;"><p style="font-size:28px;font-weight:600;color:#F7F8F5;text-align:center;line-height:1.25;">Concorrenza monopolistica poco concentrata</p></div><div class="card" style="padding:24px;"><p class="small">Grano bio e regionale, prodotti tipici, ristorazione</p></div></div><div class="col" style="flex:1;gap:16px;"><div style="background:#00706D;border-radius:16px;padding:28px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:center;"><p style="font-size:28px;font-weight:600;color:#F7F8F5;text-align:center;line-height:1.25;">Concorrenza monopolistica concentrata</p></div><div class="card" style="padding:24px;"><p class="small">Acqua minerale; energia elettrica oggi</p></div></div><div class="col" style="flex:1;gap:16px;"><div style="background:#12302C;border-radius:16px;padding:28px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:center;"><p style="font-size:28px;font-weight:600;color:#F7F8F5;text-align:center;line-height:1.25;">Oligopolio concentrato</p></div><div class="card" style="padding:24px;"><p class="small">Sementi, insulina</p></div></div><div class="col" style="flex:1;gap:16px;"><div style="background:#8A9893;border-radius:16px;padding:28px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:center;"><p style="font-size:28px;font-weight:600;color:#F7F8F5;text-align:center;line-height:1.25;">Monopolio</p><p style="font-size:24px;color:#F7F8F5;font-style:italic;">caso teorico</p></div><div class="card" style="padding:24px;"><p class="small">Un farmaco coperto da brevetto, finché il brevetto dura</p></div></div></div>
+
+</section>
+<section id="voto-parmigiano" class="alt" data-n="38" data-note="Lavagna: https://elisapontivi.github.io/nuvola/lavagna.html?a=parmigiano. Dopo il voto premere «Mostra risposta corretta». Risposta: B, concorrenza monopolistica poco concentrata, ma chiusa verso l’esterno. Tanti produttori, nessuno controlla il mercato; il prodotto è lo stesso formaggio ma differenziato per caseificio, stagionatura, montagna; la barriera è verso chi sta fuori dalla zona. Chi vota A ha colto che i produttori sono tanti e il prodotto è simile: buon punto di partenza, ma la differenziazione e la barriera esterna escludono la concorrenza perfetta. Collegamento: è la differenza tra barriere che proteggono una singola impresa (il brevetto) e barriere che proteggono un territorio.">
+<p class="eyebrow">TOCCA A VOI · TORNIAMO AL PARMIGIANO</p>
+<h2>Tra i circa 300 caseifici dentro la zona d’origine, che forma di mercato c’è?</h2>
+<div class="row" style="align-items:center;gap:72px;">
+<div class="col" style="flex:1;gap:20px;">
+<div class="item"><div class="num">A</div><p>Concorrenza perfetta</p></div>
+<div class="item"><div class="num">B</div><p>Concorrenza monopolistica</p></div>
+<div class="item"><div class="num">C</div><p>Oligopolio</p></div>
+<div class="item"><div class="num">D</div><p>Monopolio</p></div>
+<div class="card" style="padding:28px 36px;margin-top:8px;"><p class="small">Ricordate: tanti caseifici piccoli, stagionature diverse, prodotto di montagna, e nessuno da fuori può entrare.</p></div>
+</div>
+
+<div class="col" style="gap:14px;align-items:center;flex-shrink:0;"><img src="../nuvola/qr-parmigiano.png" alt="QR code per votare: elisapontivi.github.io/nuvola" style="width:400px;height:400px;border-radius:20px;background:#FFFFFF;object-fit:contain;box-shadow:0 4px 16px rgba(18,48,44,0.18);"><p style="font-size:24px;color:#43524E;">elisapontivi.github.io/nuvola</p></div>
+</div>
+
+<div class="ris" data-src="../nuvola/lavagna.html?a=parmigiano&embed=1"><iframe title="Risultati in diretta"></iframe></div><button class="risbtn" type="button">Risultati in diretta ▸</button></section>
+<section id="esercizio" class="foot" data-n="39" data-note="Gli studenti compilano la tabella dal telefono, una risposta per coppia. Le risposte compaiono man mano sulla lavagna: https://elisapontivi.github.io/nuvola/lavagna.html?a=esercizio (per ogni mercato si vedono le risposte più date per CR4, barriere e forma, con le percentuali). Dopo 15 minuti premere «Mostra soluzioni»: le risposte giuste si colorano di arancio e compare la soluzione sotto ogni cella. La slide successiva riassume le soluzioni.">
+<p class="eyebrow">ESERCIZIO A COPPIE · 15 MINUTI · INQUADRATE IL QR CODE</p>
+<h2>Classificate il mercato</h2>
+<div class="row" style="align-items:flex-start;gap:56px;margin-top:40px;">
+<div class="col" style="flex:1;gap:20px;">
+<p class="small">Per ogni mercato, sul telefono: calcolate il CR4, dite se ci sono barriere all’entrata e scegliete la forma di mercato. Una risposta per coppia.</p>
+<table style="font-size:30px;margin-top:8px;width:100%;">
+<tr class="head"><th style="width:62%;">Mercato</th><th style="width:38%;text-align:center;">Quote delle prime 4</th></tr>
+<tr><td>A. Fragole al mercato agricolo</td><td style="text-align:center;">2% · 2% · 1% · 1%</td></tr>
+<tr class="band"><td>B. Kombucha artigianale in Lombardia</td><td style="text-align:center;">6% · 5% · 4% · 3%</td></tr>
+<tr><td>C. Acqua minerale in bottiglia</td><td style="text-align:center;">25% · 20% · 15% · 10%</td></tr>
+<tr class="band"><td>D. Sementi di mais OGM</td><td style="text-align:center;">40% · 30% · 10% · 5%</td></tr>
+<tr><td>E. Farmaco brevettato, malattia rara</td><td style="text-align:center;">100%</td></tr>
+</table>
+<p class="small"><b style="color:#B9501C;">Domanda finale:</b> due mercati con la stessa forma possono avere una concentrazione molto diversa?</p>
+</div>
+<div class="col" style="gap:14px;align-items:center;flex-shrink:0;"><img src="../nuvola/qr-esercizio.png" alt="QR code per compilare la tabella: elisapontivi.github.io/nuvola" style="width:380px;height:380px;border-radius:20px;background:#FFFFFF;object-fit:contain;box-shadow:0 4px 16px rgba(18,48,44,0.18);"><p style="font-size:24px;color:#43524E;">elisapontivi.github.io/nuvola</p></div>
+</div>
+<p class="source">Quote ipotetiche, a scopo didattico</p>
+
+<div class="ris" data-src="../nuvola/lavagna.html?a=esercizio&embed=1"><iframe title="Risultati in diretta"></iframe></div><button class="risbtn" type="button">Risultati in diretta ▸</button></section>
+<section id="soluzioni" data-n="40" data-note="Se qualcuno classifica C come oligopolio, è un ottimo spunto: è proprio il confine di cui parla la prof.ssa Pesaro. Con un CR4 del 70% il mercato è molto concentrato, ma i prodotti sono differenziati dal marchio, per questo lo trattiamo come concorrenza monopolistica concentrata.">
+<p class="eyebrow">SOLUZIONI</p>
+<h2>Una possibile classificazione</h2>
+<table style="font-size:30px;margin-top:40px;">
+<tr class="head"><th style="width:24%;">Mercato</th><th style="width:10%;text-align:center;">CR4</th><th style="width:30%;">Barriere</th><th style="width:36%;">Forma</th></tr>
+<tr><td>A. Fragole di stagione</td><td style="text-align:center;">6%</td><td>No</td><td>Vicino alla concorrenza perfetta</td></tr><tr class="band"><td>B. Kombucha artigianale</td><td style="text-align:center;">18%</td><td>Basse: notorietà, marchio</td><td>Concorrenza monopolistica poco concentrata</td></tr><tr><td>C. Acqua minerale</td><td style="text-align:center;">70%</td><td>Marchi, distribuzione, fonti</td><td>Concorrenza monopolistica concentrata</td></tr><tr class="band"><td>D. Sementi di mais OGM</td><td style="text-align:center;">85%</td><td>Brevetti, ricerca, scala</td><td>Oligopolio concentrato</td></tr><tr><td>E. Farmaco brevettato</td><td style="text-align:center;">100%</td><td>Brevetto</td><td>Monopolio, finché dura il brevetto</td></tr>
+</table>
+<p class="small" style="margin-top:32px;"><b style="color:#B9501C;">Domanda finale:</b> sì. B e C sono entrambe concorrenza monopolistica, ma con un CR4 del 18% e del 70%.</p>
+
+<div class="ris" data-src="../nuvola/lavagna.html?a=esercizio&embed=1&giusta=1"><iframe title="Risultati in diretta"></iframe></div><button class="risbtn" type="button">Risultati in diretta ▸</button></section>
+<section id="elaborato" class="dark" data-n="41" data-note="Chiudere ricollegandosi all’elaborato. Ringraziare e ricordare chi è il docente di riferimento del corso (prof.ssa Pesaro) per le domande.">
+<p class="eyebrow">DA PORTARE ALL’ELABORATO</p>
+<h2>Quattro cose da ricordare</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px;">
+<div class="item"><div class="num" style="background:#B9501C;">1</div><p style="color:#CFE3DD;">Un <b style="color:#F7F8F5;">settore di mercato</b> è l’insieme delle imprese e dei soggetti di domanda di un bene: l’offerta di mercato è la somma delle imprese</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">2</div><p style="color:#CFE3DD;">Sapere dire se in un mercato <b style="color:#F7F8F5;">ci sono barriere all’entrata</b>, e di che tipo</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">3</div><p style="color:#CFE3DD;">Le <b style="color:#F7F8F5;">quattro forme</b> e le loro caratteristiche: imprese, prodotto, barriere, prezzo, informazione</p></div>
+<div class="item"><div class="num" style="background:#B9501C;">4</div><p style="color:#CFE3DD;">Nella realtà conta anche il <b style="color:#F7F8F5;">grado di concentrazione</b>: oligopolio o concorrenza monopolistica più o meno concentrati</p></div>
+</div>
+
+</section>
+<section id="parola-finale" class="dark" data-n="42" data-note="Lavagna: https://elisapontivi.github.io/nuvola/lavagna.html?a=fine. Lasciare la nuvola sullo schermo mentre gli studenti escono; commentare a voce le due o tre parole più grandi. Ricordare che per domande sul corso il riferimento è la prof.ssa Pesaro.">
+<p class="eyebrow">PER SALUTARCI · INQUADRATE IL QR CODE</p>
+<h2>Una parola che vi portate a casa dalla lezione di oggi</h2>
+<div class="row" style="align-items:center;gap:72px;">
+<div class="col" style="flex:1;gap:28px;">
+<p class="lead" style="margin-top:0;">Una sola parola, la prima che vi viene in mente.</p>
+<p class="lead" style="margin-top:0;">Grazie a tutti, e buon lavoro con l’elaborato.</p>
+</div>
+
+<div class="col" style="gap:14px;align-items:center;flex-shrink:0;"><img src="../nuvola/qr-fine.png" alt="QR code per rispondere: elisapontivi.github.io/nuvola" style="width:400px;height:400px;border-radius:20px;background:#FFFFFF;object-fit:contain;box-shadow:0 4px 16px rgba(18,48,44,0.18);"><p style="font-size:24px;color:#CFE3DD;">elisapontivi.github.io/nuvola</p></div>
+</div>
+
+<div class="ris" data-src="../nuvola/lavagna.html?a=fine&embed=1"><iframe title="Risultati in diretta"></iframe></div><button class="risbtn" type="button">Risultati in diretta ▸</button></section>
+
+</div>
+<div id="note"></div>
+<div id="bar"><span id="pos"></span><button id="prev" title="Indietro (←)">◀</button><button id="next" title="Avanti (→, spazio)">▶</button><button id="br" title="Risultati in diretta (R)" hidden>Risultati</button><button id="bn" title="Note (N)">Note</button><button id="bf" title="Schermo intero (F)">Schermo intero</button></div>
+<script>
+const stage = document.getElementById('stage');
+const slides = [...stage.querySelectorAll(':scope>section')];
+function fit(){ const k = Math.min(innerWidth/1920, innerHeight/1080); stage.style.transform = `scale(${k}) translate(-50%,-50%)`; }
+addEventListener('resize', fit); fit();
+// passi: gruppi di .fragment (per data-fragment-index, poi ordine nel file), poi i risultati
+function steps(sec){
+  if (!sec._steps){
+    const fr = [...sec.querySelectorAll('.fragment')];
+    const idx = f => f.hasAttribute('data-fragment-index') ? Number(f.dataset.fragmentIndex) : null;
+    const withI = fr.filter(f => idx(f) !== null).sort((a,b) => idx(a)-idx(b));
+    const groups = []; let last = null;
+    withI.forEach(f => { if (idx(f) !== last) { groups.push([]); last = idx(f); } groups[groups.length-1].push(f); });
+    fr.filter(f => idx(f) === null).forEach(f => groups.push([f]));
+    const ris = sec.querySelector('.ris');
+    if (ris) groups.push(['ris']);
+    sec._steps = groups;
+  }
+  return sec._steps;
+}
+let cur = 0, step = 0;
+function apply(){
+  slides.forEach((s,i) => s.classList.toggle('cur', i === cur));
+  const sec = slides[cur], st = steps(sec);
+  st.forEach((g,i) => g.forEach(f => {
+    if (f === 'ris') return showRis(sec, i < step);
+    f.classList.toggle('visible', i < step); f.classList.toggle('current-fragment', i === step-1);
+  }));
+  if (!st.some(g => g[0] === 'ris')) { const r = sec.querySelector('.ris'); if (r) showRis(sec, false); }
+  const r = sec.querySelector('.ris'); if (r && !r.querySelector('iframe').src) r.querySelector('iframe').src = r.dataset.src;
+  document.getElementById('br').hidden = !sec.querySelector('.ris');
+  document.getElementById('pos').textContent = (cur+1) + ' / ' + slides.length;
+  document.getElementById('note').textContent = sec.dataset.note || '';
+  slides.forEach((s,i) => { if (i !== cur) s.querySelectorAll('video').forEach(v => v.pause()); });
+  try { history.replaceState(null, '', '#' + (cur+1)); } catch(e){}
+}
+function showRis(sec, on){ const r = sec.querySelector('.ris'); if (r) r.classList.toggle('on', on); }
+function next(){ const st = steps(slides[cur]); if (step < st.length) step++; else if (cur < slides.length-1) { cur++; step = 0; } apply(); }
+function prev(){ if (step > 0) step--; else if (cur > 0) { cur--; step = steps(slides[cur]).length; } apply(); }
+function go(i){ cur = Math.max(0, Math.min(slides.length-1, i)); step = 0; apply(); }
+function toggleRis(){ const sec = slides[cur], st = steps(sec), k = st.findIndex(g => g[0] === 'ris'); if (k < 0) return; step = (step > k) ? k : k+1; apply(); }
+function fs(){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }
+function key(k){
+  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)) next();
+  else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)) prev();
+  else if (k === 'Home') go(0); else if (k === 'End') go(slides.length-1);
+  else if (k === 'r' || k === 'R') toggleRis();
+  else if (k === 'n' || k === 'N') document.getElementById('note').classList.toggle('on');
+  else if (k === 'f' || k === 'F') fs();
+  else return false;
+  return true;
+}
+addEventListener('keydown', e => { if (key(e.key)) e.preventDefault(); });
+addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.nuvolaKey) key(e.data.nuvolaKey); });
+document.getElementById('next').onclick = next; document.getElementById('prev').onclick = prev;
+document.getElementById('bn').onclick = () => document.getElementById('note').classList.toggle('on');
+document.getElementById('bf').onclick = fs;
+document.getElementById('br').onclick = e => { toggleRis(); e.target.blur(); };
+document.querySelectorAll('.risbtn').forEach(b => b.onclick = e => { e.stopPropagation(); toggleRis(); b.blur(); });
+document.querySelectorAll('video.clip').forEach(v => v.onclick = () => v.paused ? v.play() : v.pause());
+const h = parseInt(location.hash.slice(1)); if (h) cur = Math.max(0, Math.min(slides.length-1, h-1));
+apply();
+</script>
+</body>
+</html>

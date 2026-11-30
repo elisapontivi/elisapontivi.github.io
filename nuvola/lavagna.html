@@ -162,6 +162,16 @@
   document.getElementById('mostra').onclick = () => { nascoste = new Set(); store('nuvola-nascoste-'+a); render(); };
   document.getElementById('ricomincia').onclick = () => { if (!confirm('Ripartire da zero? Le risposte già inviate non verranno più mostrate.')) return; mostraGiusta = false; document.getElementById('giusta').textContent = tabella ? 'Mostra soluzioni' : 'Mostra risposta corretta'; dal = new Date().toISOString(); store('nuvola-dal-'+a, dal); nascoste = new Set(); store('nuvola-nascoste-'+a); last=[]; render(); tick(); };
   document.getElementById('schermo').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); };
+  // dentro la presentazione (lezione5): niente schermo intero, tasti girati alla presentazione
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('embed') === '1') {
+    document.getElementById('schermo').hidden = true; document.getElementById('hint').hidden = true;
+    // nella slide (1920×1080) testo più grande; la tabella dell'esercizio un po' meno, per farla stare tutta
+    document.documentElement.style.zoom = tabella ? '1.15' : '1.5';
+    const st = document.createElement('style'); st.textContent = '.bar{grid-template-columns:minmax(440px,42%) 1fr 170px}'; document.head.appendChild(st);
+    addEventListener('keydown', e => { try { parent.postMessage({nuvolaKey: e.key}, location.origin); } catch(_){} });
+  }
+  if (qs.get('giusta') === '1' && (scelta || tabella)) { mostraGiusta = true; document.getElementById('giusta').textContent = 'Nascondi ' + (tabella ? 'soluzioni' : 'risposta corretta'); }
   tick(); setInterval(tick, 2500);
 </script>
 </body>
